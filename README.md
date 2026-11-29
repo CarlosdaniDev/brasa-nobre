@@ -1,0 +1,62 @@
+# Brasa Nobre 🔥
+
+Site de uma **hamburgueria artesanal fictícia**, feito em **Angular** como projeto de portfólio.
+
+O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site abre o
+**WhatsApp com a mensagem do pedido já escrita** (itens, total, endereço e forma de pagamento).
+
+**Ver online:** https://carlosdanidev.github.io/brasa-nobre/
+
+![Página inicial da Brasa Nobre](docs/preview.webp)
+
+![Carrinho com o pedido](docs/carrinho.webp)
+
+## O que tem no projeto
+
+- Cardápio com abas (Burgers, Combos, Acompanhamentos)
+- Carrinho lateral: aumentar, diminuir e remover itens
+- Pedido salvo no navegador (`localStorage`): se a pessoa fechar a aba, o pedido continua lá
+- Formulário com validação: entrega ou retirada, nome, endereço, pagamento (Pix, cartão ou dinheiro com troco) e observação
+- Mensagem montada e enviada para o WhatsApp (`wa.me`)
+- Layout responsivo (pensado primeiro para celular)
+- Animações suaves que respeitam a opção do sistema "reduzir movimento" (`prefers-reduced-motion`)
+- Testes automatizados com Vitest e deploy automático no GitHub Pages com GitHub Actions
+
+## Tecnologias
+
+- Angular 22 (componentes standalone, **signals**, `@if` / `@for`)
+- Reactive Forms
+- TypeScript
+- CSS puro (sem framework de UI)
+- Vitest
+- GitHub Actions + GitHub Pages
+
+## Como a pasta está organizada
+
+```
+src/app/
+├── components/      # topo, hero, cardápio, card do produto, carrinho, aviso, rodapé
+├── data/            # cardapio.ts: lista de produtos e preços
+├── directives/      # revelar: animação quando a seção aparece na tela
+├── models/          # tipos Produto e ItemCarrinho
+├── services/        # carrinho.service.ts: estado do carrinho com signals
+└── utils/           # pedido.ts: formata preço e monta a mensagem do WhatsApp
+```
+
+Para trocar o número do WhatsApp, edite `WHATSAPP_NUMERO` em `src/app/utils/pedido.ts`.
+Para mudar lanches e preços, edite `src/app/data/cardapio.ts`.
+
+## Rodando no computador
+
+```bash
+npm install
+npm start          # abre em http://localhost:4200
+npm test           # roda os testes
+```
+
+## Créditos
+
+- Fotos: [Unsplash](https://unsplash.com) (uso livre pela licença Unsplash)
+- Projeto fictício. "Brasa Nobre" não é uma empresa real.
+
+Feito por [Carlos Daniel](https://github.com/CarlosdaniDev).

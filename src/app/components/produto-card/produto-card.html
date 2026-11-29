@@ -1,0 +1,27 @@
+<article class="card">
+  <div class="foto">
+    <img [src]="produto().imagem" [alt]="produto().nome" loading="lazy" width="800" height="640" />
+    @if (produto().destaque) {
+      <span class="selo">{{ produto().destaque }}</span>
+    }
+  </div>
+  <div class="corpo">
+    <h3>{{ produto().nome }}</h3>
+    <p>{{ produto().descricao }}</p>
+    <div class="rodape">
+      <span class="preco"><small>R$</small>{{ preco() }}</span>
+      <button
+        type="button"
+        class="adicionar"
+        [class.no-pedido]="quantidade() > 0"
+        (click)="adicionar()"
+        [attr.aria-label]="'Adicionar ' + produto().nome + ' ao pedido'"
+      >
+        @if (quantidade() > 0) {
+          <span class="qtd">{{ quantidade() }}</span>
+        }
+        <span aria-hidden="true">+</span>
+      </button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,56 @@
+.rodape {
+  padding: 70px 0 40px;
+  font-size: 14px;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 30px;
+}
+
+.marca {
+  font-family: var(--serifa);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  margin-bottom: 6px;
+}
+
+.titulo {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ouro);
+  margin-bottom: 8px;
+}
+
+.suave {
+  color: var(--suave);
+}
+
+.suave a {
+  color: var(--texto);
+}
+
+.credito {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 50px;
+  padding-top: 24px;
+  border-top: 1px solid var(--linha);
+  color: var(--suave);
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .colunas {
+    grid-template-columns: 1fr;
+  }
+
+  .rodape {
+    padding-bottom: 110px;
+  }
+}

@@ -1,0 +1,162 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.fundo {
+  position: absolute;
+  inset: 0;
+}
+
+.fundo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+
+.fundo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      var(--fundo) 0%,
+      rgba(13, 10, 8, 0.92) 32%,
+      rgba(13, 10, 8, 0.35) 62%,
+      rgba(13, 10, 8, 0.15) 100%
+    ),
+    linear-gradient(0deg, var(--fundo) 0%, transparent 30%);
+}
+
+.conteudo {
+  position: relative;
+  width: 100%;
+  padding-top: 80px;
+}
+
+h1 {
+  font-family: var(--serifa);
+  font-weight: 600;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.98;
+  margin: 22px 0 24px;
+  max-width: 640px;
+}
+
+h1 em {
+  color: var(--ouro);
+  font-weight: 500;
+}
+
+.texto {
+  color: var(--suave);
+  max-width: 440px;
+  font-size: 18px;
+}
+
+.acoes {
+  display: flex;
+  gap: 14px;
+  margin-top: 38px;
+  flex-wrap: wrap;
+}
+
+.numeros {
+  display: flex;
+  gap: 44px;
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--linha);
+  max-width: 520px;
+}
+
+.numeros dt {
+  font-family: var(--serifa);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.numeros dd {
+  font-size: 13px;
+  color: var(--suave);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fundo img {
+    animation: aproximar 14s ease-out both;
+  }
+
+  .entra {
+    animation: subir 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .atraso-1 {
+    animation-delay: 0.12s;
+  }
+
+  .atraso-2 {
+    animation-delay: 0.24s;
+  }
+
+  .atraso-3 {
+    animation-delay: 0.36s;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes aproximar {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: auto;
+    padding: 0 0 64px;
+    align-items: flex-end;
+  }
+
+  .fundo img {
+    height: 380px;
+    object-position: 60% 62%;
+  }
+
+  .fundo::after {
+    background: linear-gradient(
+      0deg,
+      var(--fundo) calc(100% - 380px),
+      rgba(13, 10, 8, 0.45) calc(100% - 290px),
+      rgba(13, 10, 8, 0.1) 100%
+    );
+  }
+
+  .conteudo {
+    padding-top: 350px;
+  }
+
+  .texto {
+    font-size: 16px;
+  }
+
+  .numeros {
+    gap: 26px;
+    margin-top: 44px;
+  }
+
+  .numeros dt {
+    font-size: 28px;
+  }
+}

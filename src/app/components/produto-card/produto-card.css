@@ -1,0 +1,175 @@
+:host {
+  display: block;
+}
+
+.card {
+  height: 100%;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--linha-forte);
+}
+
+.foto {
+  aspect-ratio: 4 / 3.2;
+  overflow: hidden;
+  position: relative;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card:hover .foto img {
+    transform: scale(1.06);
+  }
+
+  .adicionar:active {
+    transform: scale(0.9);
+  }
+}
+
+.selo {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(13, 10, 8, 0.75);
+  backdrop-filter: blur(6px);
+  color: var(--ouro);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.corpo {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+h3 {
+  font-family: var(--serifa);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+p {
+  color: var(--suave);
+  font-size: 14px;
+  margin: 8px 0 18px;
+  flex: 1;
+}
+
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.preco {
+  font-family: var(--serifa);
+  font-size: 26px;
+  color: var(--ouro);
+  font-weight: 600;
+}
+
+.preco small {
+  font-size: 15px;
+  margin-right: 4px;
+}
+
+.adicionar {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--linha-forte);
+  background: none;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.15s;
+}
+
+.adicionar:hover {
+  border-color: var(--ouro);
+}
+
+.adicionar.no-pedido {
+  background: var(--brasa);
+  border-color: var(--brasa);
+  color: #fff;
+}
+
+.qtd {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .card {
+    flex-direction: row;
+  }
+
+  .foto {
+    width: 120px;
+    aspect-ratio: auto;
+    flex: none;
+  }
+
+  .selo {
+    display: none;
+  }
+
+  .corpo {
+    padding: 14px 16px;
+  }
+
+  h3 {
+    font-size: 21px;
+  }
+
+  p {
+    font-size: 13px;
+    margin: 4px 0 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .preco {
+    font-size: 22px;
+  }
+
+  .adicionar {
+    min-width: 40px;
+    height: 40px;
+  }
+}

@@ -1,0 +1,22 @@
+<section class="nossa-brasa" id="nossa-brasa">
+  <div class="container grade">
+    <div class="foto" appRevelar>
+      <img src="img/brasa.webp" alt="Hambúrguer artesanal com fritas rústicas" loading="lazy" />
+    </div>
+    <div appRevelar>
+      <p class="sobretitulo">Nossa brasa</p>
+      <h2 class="titulo-secao">Feito devagar,<br />servido quente.</h2>
+      <ol class="passos">
+        @for (passo of passos; track passo.titulo; let i = $index) {
+          <li>
+            <span class="numero">0{{ i + 1 }}</span>
+            <div>
+              <strong>{{ passo.titulo }}</strong>
+              <p>{{ passo.texto }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

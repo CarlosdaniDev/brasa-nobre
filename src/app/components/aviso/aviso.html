@@ -1,0 +1,19 @@
+<div
+  class="aviso"
+  [class.visivel]="mensagem() && !carrinho.aberto()"
+  role="status"
+  aria-live="polite"
+>
+  @if (mensagem()) {
+    <span>{{ mensagem() }}</span>
+    <button type="button" (click)="carrinho.abrir()">Ver pedido</button>
+  }
+</div>
+
+@if (carrinho.quantidadeTotal() > 0 && !carrinho.aberto()) {
+  <button type="button" class="barra-pedido" (click)="carrinho.abrir()">
+    <span class="contagem">{{ carrinho.quantidadeTotal() }}</span>
+    Ver pedido
+    <strong>{{ formatar(carrinho.subtotal()) }}</strong>
+  </button>
+}

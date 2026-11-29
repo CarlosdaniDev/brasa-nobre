@@ -1,0 +1,169 @@
+:root {
+  --fundo: #0d0a08;
+  --fundo-2: #15110d;
+  --cartao: #1a1510;
+  --linha: #2e261d;
+  --linha-forte: #4a3d2e;
+  --texto: #f4ecdf;
+  --suave: #a89a87;
+  --ouro: #d4a85a;
+  --ouro-claro: #e7c27a;
+  --brasa: #e2672f;
+  --whatsapp: #25d366;
+  --serifa: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.travado {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sobretitulo {
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ouro);
+  font-weight: 500;
+}
+
+.titulo-secao {
+  font-family: var(--serifa);
+  font-weight: 600;
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1;
+  margin-top: 12px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-radius: 999px;
+  font: 600 15px var(--sans);
+  text-decoration: none;
+  border: 0;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.botao-ouro {
+  background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
+  color: #1a1208;
+}
+
+.botao-ouro:hover {
+  box-shadow: 0 10px 30px -10px rgba(212, 168, 90, 0.6);
+  transform: translateY(-2px);
+}
+
+.botao-contorno {
+  border: 1px solid var(--linha-forte);
+  color: var(--texto);
+  background: transparent;
+}
+
+.botao-contorno:hover {
+  border-color: var(--ouro);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Animação de entrada: só acontece se a pessoa não pediu "menos movimento". */
+@media (prefers-reduced-motion: no-preference) {
+  .revelar {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .revelar.visivel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 18px;
+  }
+}

@@ -1,0 +1,31 @@
+<header class="topo" [class.solido]="rolou()">
+  <div class="container barra">
+    <a class="logo" href="#inicio" aria-label="Brasa Nobre, voltar ao início">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5.3 2 1.3 3 2.5 3C11 8 11.5 4.5 12 2Z"
+          fill="#e2672f"
+        />
+        <path
+          d="M12 13c.6 1.6 2 2.2 2 4a2 2 0 1 1-4 0c0-1.2.7-2 1.2-2.4.2.8.5 1.2.8 1.2-.2-1.1-.2-2 0-2.8Z"
+          fill="#f2c46b"
+        />
+      </svg>
+      BRASA NOBRE
+    </a>
+    <nav class="links" aria-label="Seções">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#nossa-brasa">Nossa brasa</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="botao-carrinho" type="button" (click)="carrinho.abrir()">
+      <span class="texto">Seu pedido</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="icone">
+        <path d="M6 7h12l-1 13H7L6 7Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6" />
+      </svg>
+      <b [class.pulsa]="carrinho.quantidadeTotal() > 0">{{ carrinho.quantidadeTotal() }}</b>
+      <span class="sr-only">itens no pedido</span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,30 @@
+<section class="cardapio" id="cardapio">
+  <div class="container">
+    <div class="cabecalho" appRevelar>
+      <div>
+        <p class="sobretitulo">Cardápio</p>
+        <h2 class="titulo-secao">Assinaturas da casa</h2>
+      </div>
+      <div class="abas" role="tablist" aria-label="Categorias do cardápio">
+        @for (cat of categorias; track cat.id) {
+          <button
+            type="button"
+            role="tab"
+            class="aba"
+            [class.ativa]="categoria() === cat.id"
+            [attr.aria-selected]="categoria() === cat.id"
+            (click)="categoria.set(cat.id)"
+          >
+            {{ cat.nome }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="grade" role="tabpanel">
+      @for (produto of produtos(); track produto.id) {
+        <app-produto-card [produto]="produto" appRevelar />
+      }
+    </div>
+  </div>
+</section>
