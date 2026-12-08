@@ -1,12 +1,15 @@
 <article class="card">
-  <div class="foto">
-    <img [src]="produto().imagem" [alt]="produto().nome" loading="lazy" width="800" height="640" />
+  <!-- A foto também abre os detalhes, mas fica fora do Tab: o link do nome já faz isso. -->
+  <a class="foto" [routerLink]="link()" tabindex="-1" aria-hidden="true">
+    <img [src]="produto().imagem" alt="" loading="lazy" width="800" height="640" />
     @if (produto().destaque) {
       <span class="selo">{{ produto().destaque }}</span>
     }
-  </div>
+  </a>
   <div class="corpo">
-    <h3>{{ produto().nome }}</h3>
+    <h3>
+      <a [routerLink]="link()">{{ produto().nome }}</a>
+    </h3>
     <p>{{ produto().descricao }}</p>
     <div class="rodape">
       <span class="preco"><small>R$</small>{{ preco() }}</span>

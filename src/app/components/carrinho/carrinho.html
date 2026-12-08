@@ -5,7 +5,7 @@
   aria-hidden="true"
 ></div>
 
-<aside
+<div
   class="painel"
   #painel
   tabindex="-1"
@@ -15,12 +15,12 @@
   [class.aberto]="carrinho.aberto()"
   [attr.inert]="carrinho.aberto() ? null : ''"
 >
-  <header class="topo">
+  <div class="topo">
     <h2 id="titulo-carrinho">Seu pedido</h2>
     <button type="button" class="fechar" (click)="carrinho.fechar()" aria-label="Fechar pedido">
       ✕
     </button>
-  </header>
+  </div>
 
   @if (enviado()) {
     <div class="estado">
@@ -37,7 +37,9 @@
     <div class="estado">
       <h3>Seu pedido está vazio</h3>
       <p>Escolha seus favoritos no cardápio e eles aparecem aqui.</p>
-      <a class="botao botao-ouro" href="#cardapio" (click)="carrinho.fechar()">Ver cardápio</a>
+      <a class="botao botao-ouro" routerLink="/" fragment="cardapio" (click)="carrinho.fechar()"
+        >Ver cardápio</a
+      >
     </div>
   } @else {
     <form class="conteudo" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
@@ -97,18 +99,66 @@
         </label>
 
         @if (ehEntrega()) {
+          <label class="campo campo-cep">
+            <span>CEP (opcional)</span>
+            <input
+              type="text"
+              formControlName="cep"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="9"
+              placeholder="00000-000"
+              aria-describedby="status-cep"
+              (input)="aoDigitarCep()"
+            />
+            <small id="status-cep" class="status-cep" [class]="statusCep()" aria-live="polite">
+              @switch (statusCep()) {
+                @case ('buscando') {
+                  Buscando endereço...
+                }
+                @case ('achou') {
+                  Endereço encontrado. Só falta o número.
+                }
+                @case ('nao-achou') {
+                  Não achamos esse CEP. Confira ou digite o endereço.
+                }
+                @case ('falhou') {
+                  Não deu para buscar agora. Digite o endereço abaixo.
+                }
+                @default {
+                  Digite o CEP e o endereço aparece sozinho.
+                }
+              }
+            </small>
+          </label>
+
           <label class="campo">
             <span>Endereço</span>
             <input
               type="text"
               formControlName="endereco"
               autocomplete="street-address"
-              placeholder="Rua, número, bairro"
+              placeholder="Rua, bairro e cidade"
               [attr.aria-invalid]="campoInvalido('endereco')"
               aria-describedby="erro-endereco"
             />
             @if (campoInvalido('endereco')) {
               <em id="erro-endereco">Digite o endereço para a entrega.</em>
+            }
+          </label>
+
+          <label class="campo">
+            <span>Número e complemento</span>
+            <input
+              type="text"
+              formControlName="numero"
+              autocomplete="address-line2"
+              placeholder="Ex: 120, apto 3"
+              [attr.aria-invalid]="campoInvalido('numero')"
+              aria-describedby="erro-numero"
+            />
+            @if (campoInvalido('numero')) {
+              <em id="erro-numero">Digite o número da casa.</em>
             }
           </label>
         }
@@ -171,4 +221,4 @@
       </footer>
     </form>
   }
-</aside>
+</div>

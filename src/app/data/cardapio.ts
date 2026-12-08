@@ -15,6 +15,13 @@ export const CARDAPIO: Produto[] = [
     preco: 44,
     categoria: 'burgers',
     imagem: 'img/smash.webp',
+    ingredientes: [
+      '2 smash de 90g',
+      'Cheddar inglês',
+      'Picles da casa',
+      'Molho secreto',
+      'Pão brioche',
+    ],
     destaque: 'Mais pedido',
   },
   {
@@ -24,6 +31,13 @@ export const CARDAPIO: Produto[] = [
     preco: 46,
     categoria: 'burgers',
     imagem: 'img/bacon.webp',
+    ingredientes: [
+      '2 blends de 90g',
+      'Bacon defumado',
+      'Queijo prato',
+      'Cebola na manteiga',
+      'Pão brioche',
+    ],
   },
   {
     id: 'classico',
@@ -32,6 +46,13 @@ export const CARDAPIO: Produto[] = [
     preco: 38,
     categoria: 'burgers',
     imagem: 'img/classico.webp',
+    ingredientes: [
+      'Blend de 180g',
+      'Queijo',
+      'Alface e tomate',
+      'Cebola roxa',
+      'Maionese defumada',
+    ],
   },
   {
     id: 'triplo-cheddar',
@@ -40,6 +61,7 @@ export const CARDAPIO: Produto[] = [
     preco: 52,
     categoria: 'burgers',
     imagem: 'img/triplo.webp',
+    ingredientes: ['3 blends de 90g', 'Cheddar cremoso', 'Picles', 'Pão brioche selado'],
     destaque: 'Para os fortes',
   },
   {
@@ -49,6 +71,7 @@ export const CARDAPIO: Produto[] = [
     preco: 45,
     categoria: 'burgers',
     imagem: 'img/onion.webp',
+    ingredientes: ['Blend de 180g', 'Cebola caramelizada no vinho', 'Queijo', 'Folhas frescas'],
   },
   {
     id: 'nobre-duplo',
@@ -57,6 +80,7 @@ export const CARDAPIO: Produto[] = [
     preco: 48,
     categoria: 'burgers',
     imagem: 'img/duplo.webp',
+    ingredientes: ['2 blends de 90g', 'Queijo prato', 'Bacon', 'Alface americana', 'Molho da casa'],
   },
   {
     id: 'frango-crocante',
@@ -65,6 +89,7 @@ export const CARDAPIO: Produto[] = [
     preco: 40,
     categoria: 'burgers',
     imagem: 'img/frango.webp',
+    ingredientes: ['Sobrecoxa empanada', 'Molho cremoso de queijo', 'Folhas verdes', 'Pão rústico'],
     destaque: 'Novo',
   },
   {
@@ -74,6 +99,7 @@ export const CARDAPIO: Produto[] = [
     preco: 39,
     categoria: 'burgers',
     imagem: 'img/salad.webp',
+    ingredientes: ['Blend de 180g', 'Queijo', 'Alface e tomate', 'Cebola'],
   },
   {
     id: 'combo-nobre',
@@ -82,6 +108,7 @@ export const CARDAPIO: Produto[] = [
     preco: 54,
     categoria: 'combos',
     imagem: 'img/combo.webp',
+    ingredientes: ['Clássico da Casa', 'Fritas da casa', 'Molho especial'],
     destaque: 'Economize R$ 6',
   },
   {
@@ -91,6 +118,7 @@ export const CARDAPIO: Produto[] = [
     preco: 64,
     categoria: 'combos',
     imagem: 'img/brasa.webp',
+    ingredientes: ['Nobre Duplo', 'Fritas rústicas', 'Páprica defumada'],
   },
   {
     id: 'fritas-da-casa',
@@ -99,6 +127,7 @@ export const CARDAPIO: Produto[] = [
     preco: 18,
     categoria: 'acompanhamentos',
     imagem: 'img/fritas.webp',
+    ingredientes: ['Batata cortada na hora', 'Sal de parrilla', 'Maionese defumada'],
   },
   {
     id: 'fritas-rusticas',
@@ -107,5 +136,6 @@ export const CARDAPIO: Produto[] = [
     preco: 22,
     categoria: 'acompanhamentos',
     imagem: 'img/rustica.webp',
+    ingredientes: ['Batata com casca', 'Páprica defumada', 'Ervas'],
   },
 ];

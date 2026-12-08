@@ -256,6 +256,24 @@ h2 {
   color: #f08a7a;
 }
 
+.campo-cep input {
+  max-width: 180px;
+}
+
+.status-cep {
+  font-size: 12.5px;
+  color: var(--suave);
+}
+
+.status-cep.achou {
+  color: #7fd19b;
+}
+
+.status-cep.nao-achou,
+.status-cep.falhou {
+  color: #f08a7a;
+}
+
 .resumo {
   padding: 18px 26px 24px;
   border-top: 1px solid var(--linha);
