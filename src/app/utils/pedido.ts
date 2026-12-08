@@ -10,9 +10,9 @@ export type FormaPagamento = 'pix' | 'cartao' | 'dinheiro';
 export interface DadosCliente {
   nome: string;
   entrega: FormaEntrega;
-  cep: string;
   endereco: string;
   numero: string;
+  bairro: string;
   pagamento: FormaPagamento;
   troco: string;
   observacao: string;
@@ -50,9 +50,8 @@ export function montarMensagem(itens: ItemCarrinho[], cliente: DadosCliente): st
 
   linhas.push(`Nome: ${cliente.nome.trim()}`);
   if (cliente.entrega === 'entrega') {
-    let endereco = `${cliente.endereco.trim()}, nº ${cliente.numero.trim()}`;
-    if (cliente.cep.trim()) endereco += ` (CEP ${cliente.cep.trim()})`;
-    linhas.push(`Entregar em: ${endereco}`);
+    const { endereco, numero, bairro } = cliente;
+    linhas.push(`Entregar em: ${endereco.trim()}, ${numero.trim()} - ${bairro.trim()}`);
   } else {
     linhas.push('Vou retirar no balcão');
   }

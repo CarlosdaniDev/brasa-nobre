@@ -1,4 +1,3 @@
-import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import {
   provideRouter,
@@ -19,6 +18,5 @@ export const appConfig: ApplicationConfig = {
       // Clicar de novo em "Cardápio" rola de novo, mesmo já estando nesse endereço.
       withRouterConfig({ onSameUrlNavigation: 'reload' }),
     ),
-    provideHttpClient(withFetch()),
   ],
 };

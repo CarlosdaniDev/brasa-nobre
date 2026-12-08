@@ -22,9 +22,9 @@ const itens: ItemCarrinho[] = [item(smash, 2), item(fritas, 1)];
 const cliente: DadosCliente = {
   nome: '  Ana ',
   entrega: 'entrega',
-  cep: '35680-000',
-  endereco: 'Rua das Flores, Centro, Itaúna/MG',
+  endereco: 'Rua das Flores',
   numero: '10, apto 2',
+  bairro: 'Centro',
   pagamento: 'pix',
   troco: '',
   observacao: '',
@@ -47,9 +47,7 @@ describe('pedido', () => {
     expect(msg).toContain('Entrega: R$ 7,00');
     expect(msg).toContain('*Total: R$ 113,00*');
     expect(msg).toContain('Nome: Ana');
-    expect(msg).toContain(
-      'Entregar em: Rua das Flores, Centro, Itaúna/MG, nº 10, apto 2 (CEP 35680-000)',
-    );
+    expect(msg).toContain('Entregar em: Rua das Flores, 10, apto 2 - Centro');
     expect(msg).toContain('Pagamento: Pix');
     expect(msg).not.toContain('Observação');
   });

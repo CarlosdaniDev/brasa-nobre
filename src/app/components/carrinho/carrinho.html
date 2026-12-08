@@ -102,51 +102,22 @@
         </label>
 
         @if (ehEntrega()) {
-          <label class="campo campo-cep">
-            <span>CEP (opcional)</span>
-            <input
-              type="text"
-              formControlName="cep"
-              inputmode="numeric"
-              autocomplete="postal-code"
-              maxlength="9"
-              placeholder="00000-000"
-              aria-describedby="status-cep"
-              (input)="aoDigitarCep()"
-            />
-            <small id="status-cep" class="status-cep" [class]="statusCep()" aria-live="polite">
-              @switch (statusCep()) {
-                @case ('buscando') {
-                  Buscando endereço...
-                }
-                @case ('achou') {
-                  Endereço encontrado. Só falta o número.
-                }
-                @case ('nao-achou') {
-                  Não achamos esse CEP. Confira ou digite o endereço.
-                }
-                @case ('falhou') {
-                  Não deu para buscar agora. Digite o endereço abaixo.
-                }
-                @default {
-                  Digite o CEP e o endereço aparece sozinho.
-                }
-              }
-            </small>
-          </label>
+          <p class="aviso-entrega">
+            Entregamos em toda a cidade com taxa fixa de {{ formatar(taxaEntrega) }}.
+          </p>
 
           <label class="campo">
-            <span>Endereço</span>
+            <span>Rua</span>
             <input
               type="text"
               formControlName="endereco"
               autocomplete="street-address"
-              placeholder="Rua, bairro e cidade"
+              placeholder="Ex: Rua das Flores"
               [attr.aria-invalid]="campoInvalido('endereco')"
               aria-describedby="erro-endereco"
             />
             @if (campoInvalido('endereco')) {
-              <em id="erro-endereco">Digite o endereço para a entrega.</em>
+              <em id="erro-endereco">Digite a rua para a entrega.</em>
             }
           </label>
 
@@ -162,6 +133,21 @@
             />
             @if (campoInvalido('numero')) {
               <em id="erro-numero">Digite o número da casa.</em>
+            }
+          </label>
+
+          <label class="campo">
+            <span>Bairro</span>
+            <input
+              type="text"
+              formControlName="bairro"
+              autocomplete="address-level3"
+              placeholder="Ex: Centro"
+              [attr.aria-invalid]="campoInvalido('bairro')"
+              aria-describedby="erro-bairro"
+            />
+            @if (campoInvalido('bairro')) {
+              <em id="erro-bairro">Digite o bairro.</em>
             }
           </label>
         }
@@ -202,7 +188,7 @@
         </label>
       </div>
 
-      <footer class="resumo">
+      <div class="resumo">
         <div class="linha">
           <span>Subtotal</span><span>{{ formatar(carrinho.subtotal()) }}</span>
         </div>
@@ -221,7 +207,7 @@
           </svg>
           Enviar pedido pelo WhatsApp
         </button>
-      </footer>
+      </div>
     </form>
   }
 </div>
