@@ -42,7 +42,8 @@
     transform: scale(1.06);
   }
 
-  .adicionar:active {
+  .adicionar:active,
+  .menos:active {
     transform: scale(0.9);
   }
 }
@@ -108,36 +109,57 @@ p {
   margin-right: 4px;
 }
 
-.adicionar {
-  min-width: 44px;
-  height: 44px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--linha-forte);
-  background: none;
-  font-size: 22px;
+.controle {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--linha-forte);
   transition:
     background 0.2s,
-    border-color 0.2s,
-    transform 0.15s;
+    border-color 0.2s;
 }
 
-.adicionar:hover {
+.controle:hover {
   border-color: var(--ouro);
 }
 
-.adicionar.no-pedido {
-  background: var(--brasa);
-  border-color: var(--brasa);
+/* Brasa um pouco mais escura que a da marca: o número branco fica legível (contraste 4.9:1). */
+.controle.no-pedido {
+  background: #bf4d1c;
+  border-color: #bf4d1c;
   color: #fff;
 }
 
+.adicionar,
+.menos {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+
+.no-pedido .adicionar:hover,
+.no-pedido .menos:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.adicionar:focus-visible,
+.menos:focus-visible {
+  outline-offset: -2px;
+}
+
 .qtd {
-  font-size: 14px;
+  min-width: 18px;
+  text-align: center;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -183,8 +205,9 @@ p {
     font-size: 22px;
   }
 
-  .adicionar {
-    min-width: 40px;
+  .adicionar,
+  .menos {
+    width: 40px;
     height: 40px;
   }
 }

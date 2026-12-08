@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Produto } from '../../models/produto';
 import { CarrinhoService } from '../../services/carrinho.service';
@@ -20,7 +20,15 @@ export class ProdutoCard {
     formatarPreco(this.produto().preco).replace('R$', '').replace(',00', '').trim(),
   );
 
+  private readonly botaoMais = viewChild.required<ElementRef<HTMLButtonElement>>('botaoMais');
+
   protected adicionar(): void {
     this.carrinho.adicionar(this.produto());
+  }
+
+  protected tirar(): void {
+    this.carrinho.tirarUm(this.produto().id);
+    // Se zerou, o "−" some: o foco passa para o "+" em vez de se perder na página.
+    if (this.quantidade() === 0) this.botaoMais().nativeElement.focus();
   }
 }

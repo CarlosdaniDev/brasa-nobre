@@ -52,4 +52,26 @@ describe('App', () => {
     const link = (fixture.nativeElement as HTMLElement).querySelector('app-produto-card h3 a');
     expect(link?.getAttribute('href')).toBe('/cardapio/smash-nobre');
   });
+
+  it('o card vira "− quantidade +" e dá para tirar sem abrir o carrinho', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
+    const card = (fixture.nativeElement as HTMLElement).querySelector('app-produto-card')!;
+    expect(card.querySelector('.menos')).toBeNull();
+
+    card.querySelector<HTMLButtonElement>('.adicionar')!.click();
+    card.querySelector<HTMLButtonElement>('.adicionar')!.click();
+    await fixture.whenStable();
+    expect(card.querySelector('.qtd')?.textContent?.trim()).toBe('2');
+
+    card.querySelector<HTMLButtonElement>('.menos')!.click();
+    await fixture.whenStable();
+    expect(card.querySelector('.qtd')?.textContent?.trim()).toBe('1');
+
+    card.querySelector<HTMLButtonElement>('.menos')!.click();
+    await fixture.whenStable();
+    expect(card.querySelector('.menos')).toBeNull();
+    expect(document.activeElement).toBe(card.querySelector('.adicionar'));
+  });
 });

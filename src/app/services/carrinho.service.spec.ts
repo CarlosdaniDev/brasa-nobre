@@ -69,4 +69,15 @@ describe('CarrinhoService', () => {
     expect(antigo.quantidade).toBe(2);
     expect(antigo.escolhas).toEqual({ ponto: 'ponto', adicionais: [] });
   });
+
+  it('tira um pelo cardápio, começando pela última versão adicionada', () => {
+    carrinho.adicionar(primeiro);
+    carrinho.adicionar(primeiro, { ponto: 'mal', adicionais: ['bacon'] });
+    carrinho.tirarUm(primeiro.id);
+    expect(carrinho.itens()).toHaveLength(1);
+    expect(carrinho.itens()[0].escolhas.adicionais).toEqual([]);
+    carrinho.tirarUm(primeiro.id);
+    carrinho.tirarUm(primeiro.id); // sem nada no pedido: não quebra
+    expect(carrinho.itens()).toEqual([]);
+  });
 });
