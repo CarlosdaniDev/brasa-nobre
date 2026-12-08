@@ -146,6 +146,14 @@ h2 {
   line-height: 1.15;
 }
 
+.item .escolhas {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ouro-claro);
+  margin: 2px 0;
+}
+
 .item small {
   color: var(--suave);
   font-size: 14px;

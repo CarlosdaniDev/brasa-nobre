@@ -1,7 +1,8 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
 import { CARDAPIO } from '../data/cardapio';
-import { ItemCarrinho, Produto } from '../models/produto';
+import { Escolhas, ItemCarrinho, Produto } from '../models/produto';
 import { calcularSubtotal } from '../utils/pedido';
+import { chaveDoItem, escolhasPadrao, normalizarEscolhas } from '../utils/personalizacao';
 
 const CHAVE_STORAGE = 'brasa-nobre:carrinho';
 
@@ -19,7 +20,11 @@ export class CarrinhoService {
   constructor() {
     // Salva o carrinho no navegador sempre que ele mudar.
     effect(() => {
-      const resumo = this.itens().map((i) => ({ id: i.produto.id, quantidade: i.quantidade }));
+      const resumo = this.itens().map((i) => ({
+        id: i.produto.id,
+        quantidade: i.quantidade,
+        escolhas: i.escolhas,
+      }));
       try {
         localStorage.setItem(CHAVE_STORAGE, JSON.stringify(resumo));
       } catch {
@@ -28,33 +33,36 @@ export class CarrinhoService {
     });
   }
 
+  /** Quantos desse produto estão no pedido, somando todas as versões personalizadas. */
   quantidadeDe(id: string): number {
-    return this.itens().find((i) => i.produto.id === id)?.quantidade ?? 0;
+    return this.itens()
+      .filter((i) => i.produto.id === id)
+      .reduce((soma, i) => soma + i.quantidade, 0);
   }
 
-  adicionar(produto: Produto): void {
+  /** Sem escolhas = versão padrão (botão "+" do card). Mesmas escolhas somam na mesma linha. */
+  adicionar(produto: Produto, escolhas: Escolhas = escolhasPadrao(produto)): void {
+    const normalizadas = normalizarEscolhas(produto, escolhas);
+    const chave = chaveDoItem(produto, normalizadas);
     this.itens.update((itens) => {
-      const existente = itens.find((i) => i.produto.id === produto.id);
-      if (existente) {
-        return itens.map((i) =>
-          i.produto.id === produto.id ? { ...i, quantidade: i.quantidade + 1 } : i,
-        );
+      if (itens.some((i) => i.chave === chave)) {
+        return itens.map((i) => (i.chave === chave ? { ...i, quantidade: i.quantidade + 1 } : i));
       }
-      return [...itens, { produto, quantidade: 1 }];
+      return [...itens, { chave, produto, escolhas: normalizadas, quantidade: 1 }];
     });
     this.ultimoAdicionado.set(produto);
   }
 
-  alterarQuantidade(id: string, delta: number): void {
+  alterarQuantidade(chave: string, delta: number): void {
     this.itens.update((itens) =>
       itens
-        .map((i) => (i.produto.id === id ? { ...i, quantidade: i.quantidade + delta } : i))
+        .map((i) => (i.chave === chave ? { ...i, quantidade: i.quantidade + delta } : i))
         .filter((i) => i.quantidade > 0),
     );
   }
 
-  remover(id: string): void {
-    this.itens.update((itens) => itens.filter((i) => i.produto.id !== id));
+  remover(chave: string): void {
+    this.itens.update((itens) => itens.filter((i) => i.chave !== chave));
   }
 
   limpar(): void {
@@ -74,10 +82,24 @@ export class CarrinhoService {
       const salvo = JSON.parse(localStorage.getItem(CHAVE_STORAGE) ?? '[]') as {
         id: string;
         quantidade: number;
+        escolhas?: Escolhas;
       }[];
-      return salvo.flatMap(({ id, quantidade }) => {
+      return salvo.flatMap(({ id, quantidade, escolhas }) => {
         const produto = CARDAPIO.find((p) => p.id === id);
-        return produto && quantidade > 0 ? [{ produto, quantidade }] : [];
+        if (!produto || !(quantidade > 0)) return [];
+        // Pedido salvo antes da personalização existir não tem "escolhas": usa o padrão.
+        const normalizadas = normalizarEscolhas(
+          produto,
+          escolhas?.adicionais ? escolhas : escolhasPadrao(produto),
+        );
+        return [
+          {
+            chave: chaveDoItem(produto, normalizadas),
+            produto,
+            escolhas: normalizadas,
+            quantidade,
+          },
+        ];
       });
     } catch {
       return [];

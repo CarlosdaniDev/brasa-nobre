@@ -16,6 +16,7 @@ import { catchError, distinctUntilChanged, filter, map, of, switchMap, tap } fro
 import { CarrinhoService } from '../../services/carrinho.service';
 import { CepService } from '../../services/cep.service';
 import { formatarCep, limparCep, textoEndereco } from '../../utils/cep';
+import { descreverEscolhas, precoDoItem } from '../../utils/personalizacao';
 import {
   DadosCliente,
   FormaEntrega,
@@ -39,6 +40,8 @@ export class Carrinho {
   private readonly painel = viewChild<ElementRef<HTMLElement>>('painel');
 
   protected readonly formatar = formatarPreco;
+  protected readonly descrever = descreverEscolhas;
+  protected readonly precoDoItem = precoDoItem;
   protected readonly enviado = signal(false);
   private readonly cepService = inject(CepService);
   /** Situação da busca do CEP, mostrada embaixo do campo. */

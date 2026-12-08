@@ -24,8 +24,48 @@
           }
         </ul>
 
+        @if (produto.personalizacao; as personalizacao) {
+          @if (personalizacao.ponto) {
+            <fieldset class="grupo">
+              <legend class="rotulo">Ponto da carne</legend>
+              <div class="pontos">
+                @for (ponto of pontos; track ponto.id) {
+                  <label [class.marcado]="escolhas().ponto === ponto.id">
+                    <input
+                      type="radio"
+                      name="ponto"
+                      [value]="ponto.id"
+                      [checked]="escolhas().ponto === ponto.id"
+                      (change)="escolherPonto(ponto.id)"
+                    />
+                    {{ ponto.nome }}
+                  </label>
+                }
+              </div>
+            </fieldset>
+          }
+
+          <fieldset class="grupo">
+            <legend class="rotulo">Adicionais</legend>
+            <div class="adicionais">
+              @for (adicional of adicionais; track adicional.id) {
+                <label [class.marcado]="temAdicional(adicional.id)">
+                  <input
+                    type="checkbox"
+                    [checked]="temAdicional(adicional.id)"
+                    (change)="alternarAdicional(adicional.id)"
+                  />
+                  <span class="caixa" aria-hidden="true"></span>
+                  <span class="nome">{{ adicional.nome }}</span>
+                  <span class="valor">+ {{ formatar(adicional.preco) }}</span>
+                </label>
+              }
+            </div>
+          </fieldset>
+        }
+
         <div class="compra">
-          <span class="preco">{{ formatar(produto.preco) }}</span>
+          <span class="preco" aria-live="polite">{{ formatar(precoAtual()) }}</span>
           <button type="button" class="botao botao-ouro" (click)="adicionar()">
             Adicionar ao pedido
           </button>

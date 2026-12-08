@@ -41,4 +41,32 @@ describe('ProdutoDetalhe', () => {
       'Não achamos esse item',
     );
   });
+
+  it('personaliza: adicional muda o preço e vai para o pedido com o ponto', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/cardapio/smash-nobre');
+    const tela = harness.routeNativeElement!;
+    const marcar = (texto: string) =>
+      [...tela.querySelectorAll<HTMLLabelElement>('.grupo label')]
+        .find((l) => l.textContent?.includes(texto))!
+        .querySelector('input')!
+        .click();
+
+    marcar('Mal passado');
+    marcar('Bacon extra');
+    harness.detectChanges();
+    expect(tela.querySelector('.compra .preco')?.textContent).toContain('50,00');
+
+    tela.querySelector<HTMLButtonElement>('.compra button')!.click();
+    expect(TestBed.inject(CarrinhoService).itens()[0].escolhas).toEqual({
+      ponto: 'mal',
+      adicionais: ['bacon'],
+    });
+  });
+
+  it('fritas não mostram opções de personalizar', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/cardapio/fritas-da-casa');
+    expect(harness.routeNativeElement!.querySelectorAll('.grupo').length).toBe(0);
+  });
 });

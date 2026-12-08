@@ -45,17 +45,20 @@
     <form class="conteudo" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
       <div class="rolagem">
         <ul class="itens">
-          @for (item of carrinho.itens(); track item.produto.id) {
+          @for (item of carrinho.itens(); track item.chave) {
             <li class="item">
               <img [src]="item.produto.imagem" alt="" />
               <div>
                 <strong>{{ item.produto.nome }}</strong>
-                <small>{{ formatar(item.produto.preco * item.quantidade) }}</small>
+                @if (descrever(item.escolhas); as escolhas) {
+                  <span class="escolhas">{{ escolhas }}</span>
+                }
+                <small>{{ formatar(precoDoItem(item)) }}</small>
               </div>
               <div class="quantidade">
                 <button
                   type="button"
-                  (click)="carrinho.alterarQuantidade(item.produto.id, -1)"
+                  (click)="carrinho.alterarQuantidade(item.chave, -1)"
                   [attr.aria-label]="'Tirar um ' + item.produto.nome"
                 >
                   −
@@ -63,7 +66,7 @@
                 <span aria-live="polite">{{ item.quantidade }}</span>
                 <button
                   type="button"
-                  (click)="carrinho.alterarQuantidade(item.produto.id, 1)"
+                  (click)="carrinho.alterarQuantidade(item.chave, 1)"
                   [attr.aria-label]="'Mais um ' + item.produto.nome"
                 >
                   +
