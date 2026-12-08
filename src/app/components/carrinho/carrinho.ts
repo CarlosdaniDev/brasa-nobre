@@ -88,6 +88,10 @@ export class Carrinho {
   protected enviar(): void {
     if (this.formulario.invalid || this.carrinho.itens().length === 0) {
       this.formulario.markAllAsTouched();
+      // Leva a pessoa direto para o primeiro campo que precisa ser corrigido.
+      this.painel()
+        ?.nativeElement.querySelector<HTMLElement>('input.ng-invalid, textarea.ng-invalid')
+        ?.focus();
       return;
     }
     const cliente: DadosCliente = this.formulario.getRawValue();

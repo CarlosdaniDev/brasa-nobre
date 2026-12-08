@@ -162,6 +162,12 @@ p {
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    /* Sem crescer: senão a altura extra mostra uma 3ª linha depois das reticências. */
+    flex: none;
+  }
+
+  .rodape {
+    margin-top: auto;
   }
 
   .preco {

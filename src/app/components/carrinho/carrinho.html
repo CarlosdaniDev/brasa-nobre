@@ -88,9 +88,11 @@
             formControlName="nome"
             autocomplete="name"
             placeholder="Como podemos te chamar?"
+            [attr.aria-invalid]="campoInvalido('nome')"
+            aria-describedby="erro-nome"
           />
           @if (campoInvalido('nome')) {
-            <em>Digite seu nome.</em>
+            <em id="erro-nome">Digite seu nome.</em>
           }
         </label>
 
@@ -102,9 +104,11 @@
               formControlName="endereco"
               autocomplete="street-address"
               placeholder="Rua, número, bairro"
+              [attr.aria-invalid]="campoInvalido('endereco')"
+              aria-describedby="erro-endereco"
             />
             @if (campoInvalido('endereco')) {
-              <em>Digite o endereço para a entrega.</em>
+              <em id="erro-endereco">Digite o endereço para a entrega.</em>
             }
           </label>
         }
