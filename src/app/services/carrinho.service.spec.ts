@@ -28,7 +28,7 @@ describe('CarrinhoService', () => {
 
   it('remove o item quando a quantidade chega a zero', () => {
     carrinho.adicionar(primeiro);
-    carrinho.alterarQuantidade(primeiro.id, -1);
+    carrinho.alterarQuantidade(carrinho.itens()[0].chave, -1);
     expect(carrinho.itens()).toEqual([]);
   });
 
@@ -38,5 +38,35 @@ describe('CarrinhoService', () => {
     TestBed.resetTestingModule();
     const novo = TestBed.inject(CarrinhoService);
     expect(novo.quantidadeDe(segundo.id)).toBe(1);
+  });
+
+  it('mesmo lanche com escolhas diferentes vira outra linha', () => {
+    carrinho.adicionar(primeiro);
+    carrinho.adicionar(primeiro, { ponto: 'bem', adicionais: ['cheddar', 'bacon'] });
+    carrinho.adicionar(primeiro, { ponto: 'bem', adicionais: ['bacon', 'cheddar'] });
+    expect(carrinho.itens()).toHaveLength(2);
+    expect(carrinho.itens()[1].quantidade).toBe(2);
+    expect(carrinho.quantidadeDe(primeiro.id)).toBe(3);
+    expect(carrinho.subtotal()).toBe(primeiro.preco * 3 + (6 + 4) * 2);
+  });
+
+  it('guarda as escolhas e entende pedido salvo no formato antigo', () => {
+    carrinho.adicionar(primeiro, { ponto: 'mal', adicionais: ['blend'] });
+    TestBed.tick();
+    TestBed.resetTestingModule();
+    expect(TestBed.inject(CarrinhoService).itens()[0].escolhas).toEqual({
+      ponto: 'mal',
+      adicionais: ['blend'],
+    });
+
+    // Formato de antes da personalização: só id e quantidade.
+    localStorage.setItem(
+      'brasa-nobre:carrinho',
+      JSON.stringify([{ id: primeiro.id, quantidade: 2 }]),
+    );
+    TestBed.resetTestingModule();
+    const antigo = TestBed.inject(CarrinhoService).itens()[0];
+    expect(antigo.quantidade).toBe(2);
+    expect(antigo.escolhas).toEqual({ ponto: 'ponto', adicionais: [] });
   });
 });

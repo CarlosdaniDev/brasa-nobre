@@ -1,4 +1,5 @@
 import { ItemCarrinho } from '../models/produto';
+import { descreverEscolhas, precoDoItem } from './personalizacao';
 
 export const WHATSAPP_NUMERO = '5531995312787';
 export const TAXA_ENTREGA = 7;
@@ -28,7 +29,7 @@ export function formatarPreco(valor: number): string {
 }
 
 export function calcularSubtotal(itens: ItemCarrinho[]): number {
-  return itens.reduce((soma, item) => soma + item.produto.preco * item.quantidade, 0);
+  return itens.reduce((soma, item) => soma + precoDoItem(item), 0);
 }
 
 export function montarMensagem(itens: ItemCarrinho[], cliente: DadosCliente): string {
@@ -37,8 +38,10 @@ export function montarMensagem(itens: ItemCarrinho[], cliente: DadosCliente): st
   const linhas: string[] = ['*Novo pedido - Brasa Nobre*', ''];
 
   for (const item of itens) {
-    const total = formatarPreco(item.produto.preco * item.quantidade);
+    const total = formatarPreco(precoDoItem(item));
     linhas.push(`${item.quantidade}x ${item.produto.nome} - ${total}`);
+    const escolhas = descreverEscolhas(item.escolhas);
+    if (escolhas) linhas.push(`   _${escolhas}_`);
   }
 
   linhas.push('', `Subtotal: ${formatarPreco(subtotal)}`);

@@ -1,9 +1,23 @@
-import { Categoria, Produto } from '../models/produto';
+import { Adicional, Categoria, PontoCarne, Produto } from '../models/produto';
 
 export const CATEGORIAS: { id: Categoria; nome: string }[] = [
   { id: 'burgers', nome: 'Burgers' },
   { id: 'combos', nome: 'Combos' },
   { id: 'acompanhamentos', nome: 'Acompanhamentos' },
+];
+
+/** Adicionais que qualquer lanche ou combo pode receber. */
+export const ADICIONAIS: Adicional[] = [
+  { id: 'bacon', nome: 'Bacon extra', preco: 6 },
+  { id: 'blend', nome: 'Blend extra de 90g', preco: 12 },
+  { id: 'cebola', nome: 'Cebola caramelizada', preco: 5 },
+  { id: 'cheddar', nome: 'Cheddar extra', preco: 4 },
+];
+
+export const PONTOS: { id: PontoCarne; nome: string }[] = [
+  { id: 'mal', nome: 'Mal passado' },
+  { id: 'ponto', nome: 'Ao ponto' },
+  { id: 'bem', nome: 'Bem passado' },
 ];
 
 export const CARDAPIO: Produto[] = [
@@ -22,6 +36,7 @@ export const CARDAPIO: Produto[] = [
       'Molho secreto',
       'Pão brioche',
     ],
+    personalizacao: { ponto: true },
     destaque: 'Mais pedido',
   },
   {
@@ -38,6 +53,7 @@ export const CARDAPIO: Produto[] = [
       'Cebola na manteiga',
       'Pão brioche',
     ],
+    personalizacao: { ponto: true },
   },
   {
     id: 'classico',
@@ -53,6 +69,7 @@ export const CARDAPIO: Produto[] = [
       'Cebola roxa',
       'Maionese defumada',
     ],
+    personalizacao: { ponto: true },
   },
   {
     id: 'triplo-cheddar',
@@ -62,6 +79,7 @@ export const CARDAPIO: Produto[] = [
     categoria: 'burgers',
     imagem: 'img/triplo.webp',
     ingredientes: ['3 blends de 90g', 'Cheddar cremoso', 'Picles', 'Pão brioche selado'],
+    personalizacao: { ponto: true },
     destaque: 'Para os fortes',
   },
   {
@@ -72,6 +90,7 @@ export const CARDAPIO: Produto[] = [
     categoria: 'burgers',
     imagem: 'img/onion.webp',
     ingredientes: ['Blend de 180g', 'Cebola caramelizada no vinho', 'Queijo', 'Folhas frescas'],
+    personalizacao: { ponto: true },
   },
   {
     id: 'nobre-duplo',
@@ -81,6 +100,7 @@ export const CARDAPIO: Produto[] = [
     categoria: 'burgers',
     imagem: 'img/duplo.webp',
     ingredientes: ['2 blends de 90g', 'Queijo prato', 'Bacon', 'Alface americana', 'Molho da casa'],
+    personalizacao: { ponto: true },
   },
   {
     id: 'frango-crocante',
@@ -90,6 +110,7 @@ export const CARDAPIO: Produto[] = [
     categoria: 'burgers',
     imagem: 'img/frango.webp',
     ingredientes: ['Sobrecoxa empanada', 'Molho cremoso de queijo', 'Folhas verdes', 'Pão rústico'],
+    personalizacao: { ponto: false },
     destaque: 'Novo',
   },
   {
@@ -100,6 +121,7 @@ export const CARDAPIO: Produto[] = [
     categoria: 'burgers',
     imagem: 'img/salad.webp',
     ingredientes: ['Blend de 180g', 'Queijo', 'Alface e tomate', 'Cebola'],
+    personalizacao: { ponto: true },
   },
   {
     id: 'combo-nobre',
@@ -109,6 +131,7 @@ export const CARDAPIO: Produto[] = [
     categoria: 'combos',
     imagem: 'img/combo.webp',
     ingredientes: ['Clássico da Casa', 'Fritas da casa', 'Molho especial'],
+    personalizacao: { ponto: true },
     destaque: 'Economize R$ 6',
   },
   {
@@ -119,6 +142,7 @@ export const CARDAPIO: Produto[] = [
     categoria: 'combos',
     imagem: 'img/brasa.webp',
     ingredientes: ['Nobre Duplo', 'Fritas rústicas', 'Páprica defumada'],
+    personalizacao: { ponto: true },
   },
   {
     id: 'fritas-da-casa',

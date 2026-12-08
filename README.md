@@ -15,6 +15,7 @@ O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site 
 
 - Cardápio com abas (Burgers, Combos, Acompanhamentos)
 - Página própria para cada item (ex: `/cardapio/smash-nobre`), com ingredientes e sugestões de "Combina com". Usa o **Router** do Angular com carregamento sob demanda (lazy loading)
+- Personalização do lanche: ponto da carne e adicionais que mudam o preço. O mesmo lanche com escolhas diferentes vira outra linha no carrinho, e as escolhas vão na mensagem do WhatsApp
 - Busca de endereço pelo **CEP** com a API pública [ViaCEP](https://viacep.com.br), usando `HttpClient` e RxJS (`switchMap` cancela a busca anterior se o CEP mudar)
 - Carrinho lateral: aumentar, diminuir e remover itens
 - Pedido salvo no navegador (`localStorage`): se a pessoa fechar a aba, o pedido continua lá
@@ -44,7 +45,7 @@ src/app/
 ├── directives/      # revelar: animação quando a seção aparece na tela
 ├── models/          # tipos Produto e ItemCarrinho
 ├── services/        # carrinho (estado com signals) e cep (busca no ViaCEP)
-└── utils/           # pedido, cep e sugestoes: funções puras e testadas
+└── utils/           # pedido, personalizacao, cep e sugestoes: funções puras e testadas
 ```
 
 Para trocar o número do WhatsApp, edite `WHATSAPP_NUMERO` em `src/app/utils/pedido.ts`.

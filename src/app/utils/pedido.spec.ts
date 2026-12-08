@@ -1,5 +1,6 @@
 import { CARDAPIO } from '../data/cardapio';
-import { ItemCarrinho } from '../models/produto';
+import { Escolhas, ItemCarrinho, Produto } from '../models/produto';
+import { chaveDoItem, escolhasPadrao } from './personalizacao';
 import {
   DadosCliente,
   calcularSubtotal,
@@ -11,10 +12,12 @@ import {
 const smash = CARDAPIO.find((p) => p.id === 'smash-nobre')!;
 const fritas = CARDAPIO.find((p) => p.id === 'fritas-da-casa')!;
 
-const itens: ItemCarrinho[] = [
-  { produto: smash, quantidade: 2 },
-  { produto: fritas, quantidade: 1 },
-];
+function item(produto: Produto, quantidade: number, escolhas?: Escolhas): ItemCarrinho {
+  const e = escolhas ?? escolhasPadrao(produto);
+  return { chave: chaveDoItem(produto, e), produto, escolhas: e, quantidade };
+}
+
+const itens: ItemCarrinho[] = [item(smash, 2), item(fritas, 1)];
 
 const cliente: DadosCliente = {
   nome: '  Ana ',
@@ -49,6 +52,15 @@ describe('pedido', () => {
     );
     expect(msg).toContain('Pagamento: Pix');
     expect(msg).not.toContain('Observação');
+  });
+
+  it('soma os adicionais no preço e escreve as escolhas embaixo do lanche', () => {
+    const personalizado = item(smash, 2, { ponto: 'mal', adicionais: ['bacon', 'cheddar'] });
+    expect(calcularSubtotal([personalizado])).toBe((44 + 6 + 4) * 2);
+    const msg = montarMensagem([personalizado], { ...cliente, entrega: 'retirada' });
+    expect(msg).toContain(
+      '2x Smash Nobre - R$ 108,00\n   _Mal passado · + Bacon extra, Cheddar extra_',
+    );
   });
 
   it('retirada não cobra entrega e mostra troco e observação', () => {
