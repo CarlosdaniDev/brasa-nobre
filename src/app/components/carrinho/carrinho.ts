@@ -9,13 +9,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { catchError, distinctUntilChanged, filter, map, of, switchMap, tap } from 'rxjs';
 import { CarrinhoService } from '../../services/carrinho.service';
-import { CepService } from '../../services/cep.service';
-import { formatarCep, limparCep, textoEndereco } from '../../utils/cep';
 import { descreverEscolhas, precoDoItem } from '../../utils/personalizacao';
 import {
   DadosCliente,
@@ -40,21 +37,17 @@ export class Carrinho {
   private readonly painel = viewChild<ElementRef<HTMLElement>>('painel');
 
   protected readonly formatar = formatarPreco;
+  protected readonly taxaEntrega = TAXA_ENTREGA;
   protected readonly descrever = descreverEscolhas;
   protected readonly precoDoItem = precoDoItem;
   protected readonly enviado = signal(false);
-  private readonly cepService = inject(CepService);
-  /** Situação da busca do CEP, mostrada embaixo do campo. */
-  protected readonly statusCep = signal<'parado' | 'buscando' | 'achou' | 'nao-achou' | 'falhou'>(
-    'parado',
-  );
 
   protected readonly formulario = this.fb.group({
     nome: ['', [Validators.required, Validators.minLength(2)]],
     entrega: ['entrega' as FormaEntrega],
-    cep: [''],
     endereco: ['', Validators.required],
     numero: ['', Validators.required],
+    bairro: ['', Validators.required],
     pagamento: ['pix' as FormaPagamento],
     troco: [''],
     observacao: [''],
@@ -70,42 +63,14 @@ export class Carrinho {
   protected readonly total = computed(() => this.carrinho.subtotal() + this.taxa());
 
   constructor() {
-    // Endereço e número só são obrigatórios quando o pedido é para entrega.
+    // Rua, número e bairro só são obrigatórios quando o pedido é para entrega.
     this.formulario.controls.entrega.valueChanges.subscribe((entrega) => {
-      for (const campo of [this.formulario.controls.endereco, this.formulario.controls.numero]) {
+      const { endereco, numero, bairro } = this.formulario.controls;
+      for (const campo of [endereco, numero, bairro]) {
         campo.setValidators(entrega === 'entrega' ? Validators.required : null);
         campo.updateValueAndValidity();
       }
     });
-
-    // Busca o endereço quando o CEP fica completo (8 números).
-    // switchMap cancela a busca anterior se a pessoa mudar o CEP no meio do caminho.
-    this.formulario.controls.cep.valueChanges
-      .pipe(
-        map(limparCep),
-        distinctUntilChanged(),
-        tap((cep) => {
-          if (cep.length < 8) this.statusCep.set('parado');
-        }),
-        filter((cep) => cep.length === 8),
-        tap(() => this.statusCep.set('buscando')),
-        switchMap((cep) => this.cepService.buscar(cep).pipe(catchError(() => of(undefined)))),
-        takeUntilDestroyed(),
-      )
-      .subscribe((endereco) => {
-        if (endereco === undefined) {
-          this.statusCep.set('falhou');
-        } else if (endereco === null) {
-          this.statusCep.set('nao-achou');
-        } else {
-          this.statusCep.set('achou');
-          this.formulario.controls.endereco.setValue(textoEndereco(endereco));
-          // Falta só o número: o cursor já vai para lá.
-          this.painel()
-            ?.nativeElement.querySelector<HTMLElement>('[formControlName="numero"]')
-            ?.focus();
-        }
-      });
 
     // Trava a rolagem da página e coloca o foco no painel quando ele abre.
     effect(() => {
@@ -124,14 +89,7 @@ export class Carrinho {
     if (this.carrinho.aberto()) this.carrinho.fechar();
   }
 
-  /** Máscara do CEP: coloca o traço enquanto a pessoa digita. */
-  protected aoDigitarCep(): void {
-    const campo = this.formulario.controls.cep;
-    const formatado = formatarCep(campo.value);
-    if (formatado !== campo.value) campo.setValue(formatado);
-  }
-
-  protected campoInvalido(nome: 'nome' | 'endereco' | 'numero'): boolean {
+  protected campoInvalido(nome: 'nome' | 'endereco' | 'numero' | 'bairro'): boolean {
     const campo = this.formulario.controls[nome];
     return campo.invalid && campo.touched;
   }
@@ -154,7 +112,6 @@ export class Carrinho {
   protected novoPedido(): void {
     this.carrinho.limpar();
     this.formulario.reset();
-    this.statusCep.set('parado');
     this.carrinho.fechar();
   }
 }
