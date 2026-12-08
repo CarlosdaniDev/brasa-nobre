@@ -14,6 +14,8 @@ O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site 
 ## O que tem no projeto
 
 - Cardápio com abas (Burgers, Combos, Acompanhamentos)
+- Página própria para cada item (ex: `/cardapio/smash-nobre`), com ingredientes e sugestões de "Combina com". Usa o **Router** do Angular com carregamento sob demanda (lazy loading)
+- Busca de endereço pelo **CEP** com a API pública [ViaCEP](https://viacep.com.br), usando `HttpClient` e RxJS (`switchMap` cancela a busca anterior se o CEP mudar)
 - Carrinho lateral: aumentar, diminuir e remover itens
 - Pedido salvo no navegador (`localStorage`): se a pessoa fechar a aba, o pedido continua lá
 - Formulário com validação: entrega ou retirada, nome, endereço, pagamento (Pix, cartão ou dinheiro com troco) e observação
@@ -26,6 +28,7 @@ O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site 
 
 - Angular 22 (componentes standalone, **signals**, `@if` / `@for`)
 - Reactive Forms
+- Angular Router e HttpClient
 - TypeScript
 - CSS puro (sem framework de UI)
 - Vitest
@@ -37,10 +40,11 @@ O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site 
 src/app/
 ├── components/      # topo, hero, cardápio, card do produto, carrinho, aviso, rodapé
 ├── data/            # cardapio.ts: lista de produtos e preços
+├── pages/           # inicio e produto-detalhe (uma por rota)
 ├── directives/      # revelar: animação quando a seção aparece na tela
 ├── models/          # tipos Produto e ItemCarrinho
-├── services/        # carrinho.service.ts: estado do carrinho com signals
-└── utils/           # pedido.ts: formata preço e monta a mensagem do WhatsApp
+├── services/        # carrinho (estado com signals) e cep (busca no ViaCEP)
+└── utils/           # pedido, cep e sugestoes: funções puras e testadas
 ```
 
 Para trocar o número do WhatsApp, edite `WHATSAPP_NUMERO` em `src/app/utils/pedido.ts`.

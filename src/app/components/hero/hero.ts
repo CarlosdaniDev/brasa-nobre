@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { WHATSAPP_NUMERO } from '../../utils/pedido';
 
 @Component({
   selector: 'app-hero',
+  imports: [RouterLink],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })

@@ -1,0 +1,182 @@
+.pagina {
+  padding-top: 120px;
+  padding-bottom: 110px;
+}
+
+.voltar {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--suave);
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 28px;
+}
+
+.voltar:hover {
+  color: var(--texto);
+}
+
+.detalhe {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.foto {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  aspect-ratio: 5 / 4;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selo {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: rgba(13, 10, 8, 0.75);
+  backdrop-filter: blur(6px);
+  color: var(--ouro);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+h1 {
+  font-family: var(--serifa);
+  font-weight: 600;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1;
+  margin: 12px 0 18px;
+}
+
+.descricao {
+  color: var(--suave);
+  font-size: 17px;
+  max-width: 46ch;
+}
+
+.rotulo {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--suave);
+  font-weight: 500;
+  margin: 30px 0 12px;
+}
+
+.ingredientes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ingredientes li {
+  border: 1px solid var(--linha-forte);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.compra {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--linha);
+}
+
+.preco {
+  font-family: var(--serifa);
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--ouro);
+}
+
+.no-pedido {
+  min-height: 1.6em;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--ouro-claro);
+}
+
+.sugestoes {
+  margin-top: 100px;
+}
+
+.sugestoes .titulo-secao {
+  margin-bottom: 36px;
+}
+
+.sugestoes .grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.vazio {
+  text-align: center;
+  padding: 80px 0;
+}
+
+.vazio p {
+  color: var(--suave);
+  margin: 6px 0 28px;
+}
+
+/* Entrada suave da página: só para quem não pediu "menos movimento". */
+@media (prefers-reduced-motion: no-preference) {
+  .detalhe {
+    animation: surgir 0.5s ease both;
+  }
+
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .detalhe {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .sugestoes .grade {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pagina {
+    padding-top: 100px;
+    padding-bottom: 70px;
+  }
+
+  .compra {
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .preco {
+    font-size: 34px;
+  }
+
+  .sugestoes {
+    margin-top: 70px;
+  }
+}
