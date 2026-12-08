@@ -61,6 +61,15 @@ export class CarrinhoService {
     );
   }
 
+  /**
+   * Tira uma unidade do produto direto do cardápio.
+   * Se ele estiver no pedido em versões diferentes, mexe na última que foi adicionada.
+   */
+  tirarUm(id: string): void {
+    const ultimo = [...this.itens()].reverse().find((i) => i.produto.id === id);
+    if (ultimo) this.alterarQuantidade(ultimo.chave, -1);
+  }
+
   remover(chave: string): void {
     this.itens.update((itens) => itens.filter((i) => i.chave !== chave));
   }

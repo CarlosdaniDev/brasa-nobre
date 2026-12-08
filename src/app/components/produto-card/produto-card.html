@@ -13,18 +13,39 @@
     <p>{{ produto().descricao }}</p>
     <div class="rodape">
       <span class="preco"><small>R$</small>{{ preco() }}</span>
-      <button
-        type="button"
-        class="adicionar"
+      <!-- Sem nada no pedido: só o "+". Com itens: vira "− quantidade +".
+           O "+" é sempre o mesmo botão, então o foco do teclado não se perde. -->
+      <div
+        class="controle"
         [class.no-pedido]="quantidade() > 0"
-        (click)="adicionar()"
-        [attr.aria-label]="'Adicionar ' + produto().nome + ' ao pedido'"
+        role="group"
+        [attr.aria-label]="produto().nome + ' no pedido'"
       >
         @if (quantidade() > 0) {
-          <span class="qtd">{{ quantidade() }}</span>
+          <button
+            type="button"
+            class="menos"
+            (click)="tirar()"
+            [attr.aria-label]="'Tirar um ' + produto().nome + ' do pedido'"
+          >
+            <span aria-hidden="true">−</span>
+          </button>
+          <span class="qtd" aria-live="polite">{{ quantidade() }}</span>
         }
-        <span aria-hidden="true">+</span>
-      </button>
+        <button
+          #botaoMais
+          type="button"
+          class="adicionar"
+          (click)="adicionar()"
+          [attr.aria-label]="
+            quantidade() > 0
+              ? 'Mais um ' + produto().nome
+              : 'Adicionar ' + produto().nome + ' ao pedido'
+          "
+        >
+          <span aria-hidden="true">+</span>
+        </button>
+      </div>
     </div>
   </div>
 </article>
