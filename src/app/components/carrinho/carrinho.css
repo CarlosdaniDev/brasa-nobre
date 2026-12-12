@@ -306,6 +306,149 @@ h2 {
   height: 20px;
 }
 
+/* Botão "Revisar pedido" ocupa a largura toda. */
+.largo {
+  width: 100%;
+}
+
+.aviso-fechado {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ouro-claro);
+  border: 1px solid var(--linha-forte);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 12px;
+}
+
+.estado .aviso-fechado {
+  margin: 0;
+}
+
+/* "Pedir de novo" no carrinho vazio */
+.de-novo {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--linha);
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  max-width: 320px;
+}
+
+.de-novo p {
+  color: var(--texto);
+  margin: 0;
+}
+
+/* Sugestão de acompanhamento */
+.sugestao {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px dashed var(--linha-forte);
+  border-radius: 12px;
+}
+
+.sugestao img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.sugestao span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ouro-claro);
+}
+
+.sugestao strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sugestao small {
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.sugestao button,
+.atalhos button {
+  background: none;
+  border: 1px solid var(--linha-forte);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+
+.sugestao button:hover,
+.atalhos button:hover {
+  border-color: var(--ouro);
+}
+
+/* Atalhos de troco */
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.campo input[aria-invalid='true'] {
+  border-color: #e0614f;
+}
+
+.lembrar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--suave);
+  cursor: pointer;
+}
+
+.lembrar input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ouro);
+}
+
+/* Revisão: a mensagem aparece como um balão de conversa */
+.bolha {
+  margin-top: 10px;
+  background: #1f2c22;
+  border-radius: 14px 14px 14px 4px;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  display: grid;
+}
+
+.bolha span {
+  min-height: 1.5em;
+  white-space: pre-wrap;
+}
+
+.bolha .negrito {
+  font-weight: 700;
+}
+
+.bolha .italico {
+  font-style: italic;
+  color: var(--suave);
+}
+
+.acoes-revisao {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+
 @media (max-width: 600px) {
   .painel {
     border-left: 0;

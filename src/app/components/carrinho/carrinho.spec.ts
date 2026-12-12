@@ -29,7 +29,7 @@ describe('Carrinho: formulário de entrega', () => {
     const { fixture, tela } = await abrirTela();
     expect(tela.querySelector('.aviso-entrega')?.textContent).toContain('taxa fixa de R$ 7,00');
 
-    tela.querySelector<HTMLButtonElement>('button.enviar')!.click();
+    tela.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     await fixture.whenStable();
     const erros = [...tela.querySelectorAll('.campo em')].map((e) => e.textContent?.trim());
     expect(erros).toEqual([
@@ -40,19 +40,69 @@ describe('Carrinho: formulário de entrega', () => {
     ]);
   });
 
-  it('envia para o WhatsApp com o endereço completo', async () => {
+  it('mostra a mensagem para revisar e só depois abre o WhatsApp', async () => {
     const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
     const { fixture, tela, preencher } = await abrirTela();
     preencher('nome', 'Ana');
     preencher('endereco', 'Rua das Flores');
     preencher('numero', '120');
     preencher('bairro', 'Centro');
+    tela.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
+    await fixture.whenStable();
+
+    // Primeiro aparece a revisão, sem abrir nada ainda.
+    expect(abrir).not.toHaveBeenCalled();
+    expect(tela.querySelector('.bolha')?.textContent).toContain('Rua das Flores, 120 - Centro');
+
     tela.querySelector<HTMLButtonElement>('button.enviar')!.click();
     await fixture.whenStable();
 
     const mensagem = decodeURIComponent(String(abrir.mock.calls[0][0]).split('text=')[1]);
     expect(mensagem).toContain('Entregar em: Rua das Flores, 120 - Centro');
     expect(mensagem).toContain('Entrega: R$ 7,00');
+    expect(tela.textContent).toContain('Pedido enviado!');
     abrir.mockRestore();
+  });
+
+  it('lembra os dados e o último pedido para a próxima vez', async () => {
+    const abrir = vi.spyOn(window, 'open').mockReturnValue(null);
+    const primeira = await abrirTela();
+    primeira.preencher('nome', 'Ana');
+    primeira.preencher('endereco', 'Rua das Flores');
+    primeira.preencher('numero', '120');
+    primeira.preencher('bairro', 'Centro');
+    primeira.tela.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
+    await primeira.fixture.whenStable();
+    primeira.tela.querySelector<HTMLButtonElement>('button.enviar')!.click();
+    await primeira.fixture.whenStable();
+    abrir.mockRestore();
+
+    // Novo acesso ao site: carrinho vazio, mas com "Pedir de novo" e nome já preenchido.
+    TestBed.inject(CarrinhoService).limpar();
+    const { fixture, tela } = await abrirTela();
+    const botao = [...tela.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Pedir de novo'),
+    )!;
+    expect(tela.textContent).toContain(`1x ${CARDAPIO[0].nome}`);
+    botao.click();
+    await fixture.whenStable();
+    const nome = tela.querySelector<HTMLInputElement>('[formControlName="nome"]')!;
+    expect(nome.value).toBe('Ana');
+  });
+
+  it('não deixa pedir troco para um valor menor que o total', async () => {
+    const { fixture, tela, preencher } = await abrirTela();
+    preencher('nome', 'Ana');
+    tela.querySelector<HTMLInputElement>('input[value="retirada"]')!.click();
+    await fixture.whenStable();
+    tela.querySelector<HTMLInputElement>('input[value="dinheiro"]')!.click();
+    await fixture.whenStable();
+    preencher('troco', '10');
+    await fixture.whenStable();
+    expect(tela.querySelector('#erro-troco')?.textContent).toContain('maior que o total');
+
+    tela.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
+    await fixture.whenStable();
+    expect(tela.querySelector('.bolha')).toBeNull();
   });
 });

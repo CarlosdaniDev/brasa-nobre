@@ -11,9 +11,84 @@
   flex-wrap: wrap;
 }
 
+.ferramentas {
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+}
+
 .abas {
   display: flex;
   gap: 8px;
+}
+
+.busca {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.busca svg {
+  position: absolute;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  color: var(--suave);
+  pointer-events: none;
+}
+
+.busca input {
+  width: 100%;
+  padding: 11px 42px 11px 44px;
+  border-radius: 999px;
+  border: 1px solid var(--linha);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 14.5px;
+  transition: border-color 0.2s;
+}
+
+.busca input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.busca input:focus {
+  outline: none;
+  border-color: var(--ouro);
+}
+
+.limpar {
+  position: absolute;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  color: var(--suave);
+}
+
+.limpar:hover {
+  color: var(--texto);
+}
+
+.resultado {
+  color: var(--suave);
+  font-size: 14px;
+  margin: -24px 0 20px;
+  min-height: 1px;
+}
+
+.resultado button {
+  background: none;
+  border: 0;
+  color: var(--ouro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+  padding: 0;
+  margin-left: 4px;
 }
 
 .aba {
@@ -58,6 +133,7 @@
 
   .abas {
     overflow-x: auto;
+    max-width: calc(100% + 36px);
     margin: 0 -18px;
     padding: 0 18px;
     scrollbar-width: none;
@@ -67,6 +143,16 @@
   .aba {
     padding: 9px 14px;
     font-size: 13.5px;
+  }
+
+  .cabecalho > div,
+  .ferramentas {
+    width: 100%;
+    justify-items: stretch;
+  }
+
+  .busca {
+    max-width: none;
   }
 
   .grade {

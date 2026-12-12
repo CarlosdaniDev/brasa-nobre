@@ -22,13 +22,18 @@
     </button>
   </div>
 
-  @if (enviado()) {
+  @if (etapa() === 'enviado') {
     <div class="estado">
       <div class="icone-ok" aria-hidden="true">✓</div>
       <h3>Pedido enviado!</h3>
       <p>
         Abrimos o WhatsApp com tudo escrito. É só tocar em enviar por lá e aguardar a confirmação.
       </p>
+      @if (!loja().aberto) {
+        <p class="aviso-fechado">
+          Estamos fechados agora. Respondemos {{ loja().proximaAbertura }}.
+        </p>
+      }
       <button type="button" class="botao botao-ouro" (click)="novoPedido()">
         Fazer outro pedido
       </button>
@@ -40,10 +45,57 @@
       <a class="botao botao-ouro" routerLink="/" fragment="cardapio" (click)="carrinho.fechar()"
         >Ver cardápio</a
       >
+      @if (carrinho.ultimoPedido().length > 0) {
+        <div class="de-novo">
+          <span class="rotulo-campo">Seu último pedido</span>
+          <p>{{ resumoUltimo() }}</p>
+          <button type="button" class="botao botao-contorno" (click)="pedirDeNovo()">
+            Pedir de novo
+          </button>
+        </div>
+      }
+    </div>
+  } @else if (etapa() === 'revisao') {
+    <div class="conteudo">
+      <div class="rolagem">
+        <p class="rotulo-campo">Confira a mensagem que vai para o nosso WhatsApp:</p>
+        <div class="bolha">
+          @for (linha of linhasMensagem(); track $index) {
+            <span [class.negrito]="linha.negrito" [class.italico]="linha.italico">{{
+              linha.texto
+            }}</span>
+          }
+        </div>
+        @if (!loja().aberto) {
+          <p class="aviso-fechado">
+            Estamos fechados agora. Pode mandar: respondemos {{ loja().proximaAbertura }}.
+          </p>
+        }
+      </div>
+      <div class="resumo">
+        <div class="linha total">
+          <span>Total</span><span>{{ formatar(total()) }}</span>
+        </div>
+        <div class="acoes-revisao">
+          <button type="button" class="botao botao-contorno" (click)="editar()">Editar</button>
+          <button type="button" class="botao enviar" (click)="confirmar()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" [attr.d]="iconeWhatsApp" />
+            </svg>
+            Confirmar e abrir WhatsApp
+          </button>
+        </div>
+      </div>
     </div>
   } @else {
-    <form class="conteudo" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <form class="conteudo" [formGroup]="formulario" (ngSubmit)="revisar()" novalidate>
       <div class="rolagem">
+        @if (!loja().aberto) {
+          <p class="aviso-fechado">
+            Estamos fechados agora. Abrimos {{ loja().proximaAbertura }}, mas você já pode mandar o
+            pedido.
+          </p>
+        }
         <ul class="itens">
           @for (item of carrinho.itens(); track item.chave) {
             <li class="item">
@@ -75,6 +127,24 @@
             </li>
           }
         </ul>
+
+        @if (sugestao(); as extra) {
+          <div class="sugestao">
+            <img [src]="extra.imagem" alt="" />
+            <div>
+              <span>Que tal uma batata?</span>
+              <strong>{{ extra.nome }}</strong>
+              <small>{{ formatar(extra.preco) }}</small>
+            </div>
+            <button
+              type="button"
+              (click)="carrinho.adicionar(extra)"
+              [attr.aria-label]="'Adicionar ' + extra.nome"
+            >
+              + Adicionar
+            </button>
+          </div>
+        }
 
         <fieldset class="opcoes">
           <legend class="sr-only">Entrega ou retirada</legend>
@@ -167,15 +237,29 @@
         </fieldset>
 
         @if (ehDinheiro()) {
-          <label class="campo">
-            <span>Troco para quanto? (opcional)</span>
+          <div class="campo">
+            <label for="campo-troco">Troco para quanto?</label>
+            <div class="atalhos" role="group" aria-label="Atalhos de troco">
+              <button type="button" (click)="escolherTroco(null)">Não preciso</button>
+              @for (nota of opcoesTroco(); track nota) {
+                <button type="button" (click)="escolherTroco(nota)">{{ formatar(nota) }}</button>
+              }
+            </div>
             <input
+              id="campo-troco"
               type="text"
               formControlName="troco"
               inputmode="decimal"
-              placeholder="Ex: R$ 100"
+              placeholder="Ou digite o valor. Vazio = não precisa de troco"
+              [attr.aria-invalid]="trocoBaixo()"
+              aria-describedby="erro-troco"
             />
-          </label>
+            @if (trocoBaixo()) {
+              <em id="erro-troco"
+                >O valor precisa ser maior que o total ({{ formatar(total()) }}).</em
+              >
+            }
+          </div>
         }
 
         <label class="campo">
@@ -185,6 +269,11 @@
             rows="2"
             placeholder="Ex: sem cebola, ponto da carne..."
           ></textarea>
+        </label>
+
+        <label class="lembrar">
+          <input type="checkbox" [formControl]="lembrar" />
+          Lembrar meus dados neste aparelho
         </label>
       </div>
 
@@ -198,14 +287,8 @@
         <div class="linha total">
           <span>Total</span><span>{{ formatar(total()) }}</span>
         </div>
-        <button type="submit" class="botao enviar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"
-            />
-          </svg>
-          Enviar pedido pelo WhatsApp
+        <button type="submit" class="botao botao-ouro largo">
+          Revisar pedido <span aria-hidden="true">→</span>
         </button>
       </div>
     </form>

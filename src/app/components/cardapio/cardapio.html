@@ -5,23 +5,68 @@
         <p class="sobretitulo">Cardápio</p>
         <h2 class="titulo-secao">Assinaturas da casa</h2>
       </div>
-      <div class="abas" role="tablist" aria-label="Categorias do cardápio">
-        @for (cat of categorias; track cat.id) {
-          <button
-            type="button"
-            role="tab"
-            class="aba"
-            [class.ativa]="categoria() === cat.id"
-            [attr.aria-selected]="categoria() === cat.id"
-            (click)="categoria.set(cat.id)"
-          >
-            {{ cat.nome }}
-          </button>
-        }
+      <div class="ferramentas">
+        <label class="busca">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="sr-only">Buscar no cardápio</span>
+          <input
+            type="search"
+            placeholder="Buscar: bacon, frango, batata..."
+            [value]="busca()"
+            (input)="busca.set($any($event.target).value)"
+            autocomplete="off"
+          />
+          @if (buscando()) {
+            <button type="button" class="limpar" (click)="busca.set('')" aria-label="Limpar busca">
+              ✕
+            </button>
+          }
+        </label>
+        <div class="abas" role="tablist" aria-label="Categorias do cardápio">
+          @for (aba of abas; track aba.id; let i = $index) {
+            <button
+              #aba
+              type="button"
+              role="tab"
+              class="aba"
+              id="aba-{{ aba.id }}"
+              aria-controls="grade-cardapio"
+              [class.ativa]="!buscando() && filtro() === aba.id"
+              [attr.aria-selected]="filtro() === aba.id"
+              [attr.tabindex]="filtro() === aba.id ? 0 : -1"
+              (click)="escolher(aba.id)"
+              (keydown)="teclaNasAbas($event, i)"
+            >
+              {{ aba.nome }}
+            </button>
+          }
+        </div>
       </div>
     </div>
 
-    <div class="grade" role="tabpanel">
+    <p class="resultado" aria-live="polite">
+      @if (buscando()) {
+        @if (produtos().length) {
+          {{ produtos().length }}
+          {{ produtos().length === 1 ? 'item encontrado' : 'itens encontrados' }} para "{{
+            busca().trim()
+          }}"
+        } @else {
+          Nada encontrado para "{{ busca().trim() }}".
+          <button type="button" (click)="busca.set('')">Ver o cardápio todo</button>
+        }
+      }
+    </p>
+
+    <div
+      class="grade"
+      role="tabpanel"
+      id="grade-cardapio"
+      [attr.aria-labelledby]="'aba-' + filtro()"
+    >
       @for (produto of produtos(); track produto.id) {
         <app-produto-card [produto]="produto" appRevelar />
       }

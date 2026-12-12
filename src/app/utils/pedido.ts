@@ -57,14 +57,37 @@ export function montarMensagem(itens: ItemCarrinho[], cliente: DadosCliente): st
   }
 
   let pagamento = NOMES_PAGAMENTO[cliente.pagamento];
-  if (cliente.pagamento === 'dinheiro' && cliente.troco.trim()) {
-    pagamento += ` (troco para ${cliente.troco.trim()})`;
+  if (cliente.pagamento === 'dinheiro') {
+    const troco = valorDoTroco(cliente.troco);
+    if (troco !== null) pagamento += ` (troco para ${formatarPreco(troco)})`;
+    else if (cliente.troco.trim()) pagamento += ` (troco para ${cliente.troco.trim()})`;
+    else pagamento += ' (não precisa de troco)';
   }
   linhas.push(`Pagamento: ${pagamento}`);
 
   if (cliente.observacao.trim()) linhas.push(`Observação: ${cliente.observacao.trim()}`);
 
   return linhas.join('\n');
+}
+
+/**
+ * Lê o valor digitado no campo de troco. Aceita "100", "R$ 100", "100,50" e "1.000".
+ * Devolve null se estiver vazio ou não tiver número.
+ */
+export function valorDoTroco(texto: string): number | null {
+  const limpo = texto.replace(/[^\d,.]/g, '');
+  if (!limpo) return null;
+  // No Brasil o ponto separa milhar e a vírgula separa os centavos.
+  const valor = Number(limpo.replace(/\./g, '').replace(',', '.'));
+  return Number.isFinite(valor) && valor > 0 ? valor : null;
+}
+
+/** Notas redondas que fazem sentido pedir troco para esse total. Ex: total 51 → 60, 100, 200. */
+export function sugestoesDeTroco(total: number, limite = 3): number[] {
+  // Primeiro a próxima dezena (ex: 60 para 51), depois notas redondas maiores.
+  const dezena = Math.floor(total / 10) * 10 + 10;
+  const notas = [dezena, 50, 100, 150, 200, 300, 500].filter((n) => n > total);
+  return [...new Set(notas)].sort((a, b) => a - b).slice(0, limite);
 }
 
 export function linkWhatsApp(mensagem: string, numero = WHATSAPP_NUMERO): string {

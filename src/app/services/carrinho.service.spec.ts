@@ -80,4 +80,20 @@ describe('CarrinhoService', () => {
     carrinho.tirarUm(primeiro.id); // sem nada no pedido: não quebra
     expect(carrinho.itens()).toEqual([]);
   });
+
+  it('guarda o último pedido e coloca ele de volta no carrinho', () => {
+    carrinho.adicionar(primeiro, { ponto: 'mal', adicionais: ['bacon'] });
+    carrinho.adicionar(segundo);
+    carrinho.guardarComoUltimo();
+    carrinho.limpar();
+    expect(carrinho.itens()).toEqual([]);
+
+    // Mesmo depois de fechar e abrir o site, o último pedido continua lá.
+    TestBed.resetTestingModule();
+    const depois = TestBed.inject(CarrinhoService);
+    expect(depois.ultimoPedido()).toHaveLength(2);
+    depois.pedirDeNovo();
+    expect(depois.quantidadeTotal()).toBe(2);
+    expect(depois.itens()[0].escolhas).toEqual({ ponto: 'mal', adicionais: ['bacon'] });
+  });
 });

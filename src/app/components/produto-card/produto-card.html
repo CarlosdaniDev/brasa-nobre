@@ -1,7 +1,7 @@
 <article class="card">
   <!-- A foto também abre os detalhes, mas fica fora do Tab: o link do nome já faz isso. -->
   <a class="foto" [routerLink]="link()" tabindex="-1" aria-hidden="true">
-    <img [src]="produto().imagem" alt="" loading="lazy" width="800" height="640" />
+    <img [ngSrc]="produto().imagem" alt="" width="800" height="640" />
     @if (produto().destaque) {
       <span class="selo">{{ produto().destaque }}</span>
     }
