@@ -128,11 +128,12 @@
           }
         </ul>
 
-        @if (sugestao(); as extra) {
+        @if (sugestao(); as sugerido) {
+          @let extra = sugerido.produto;
           <div class="sugestao">
             <img [src]="extra.imagem" alt="" />
             <div>
-              <span>Que tal uma batata?</span>
+              <span>{{ sugerido.frase }}</span>
               <strong>{{ extra.nome }}</strong>
               <small>{{ formatar(extra.preco) }}</small>
             </div>

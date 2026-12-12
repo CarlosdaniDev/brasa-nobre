@@ -13,7 +13,7 @@ O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site 
 
 ## O que tem no projeto
 
-- Cardápio com abas (Burgers, Combos, Acompanhamentos, Todos) que funcionam com as setas do teclado
+- Cardápio com abas (Burgers, Combos, Acompanhamentos, Bebidas, Todos) que funcionam com as setas do teclado
 - Busca no cardápio: procura no nome, descrição e ingredientes, sem ligar para acentos
 - Selo **Aberto agora / Fechado** calculado pelo horário (terça a domingo, 18h às 23h30). Fora do horário, o carrinho avisa quando a casa abre
 - Página própria para cada item (ex: `/cardapio/smash-nobre`), com ingredientes e sugestões de "Combina com". Usa o **Router** do Angular com carregamento sob demanda (lazy loading)
@@ -22,7 +22,7 @@ O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site 
 - Pedido salvo no navegador (`localStorage`): se a pessoa fechar a aba, o pedido continua lá
 - Formulário com validação: entrega (rua, número e bairro, taxa fixa para a cidade) ou retirada, nome, pagamento (Pix, cartão ou dinheiro com troco) e observação
 - Atalhos de troco (R$ 60, R$ 100...) e aviso se o troco for menor que o total
-- Sugestão de batata no carrinho quando o pedido só tem lanche
+- Sugestão no carrinho: batata quando o pedido só tem lanche, e bebida quando ainda não tem nada para beber
 - Tela de revisão: mostra a mensagem exata antes de abrir o WhatsApp
 - Lembra nome e endereço para o próximo pedido (com opção de não lembrar) e botão **Pedir de novo** com o último pedido
 - Mensagem montada e enviada para o WhatsApp (`wa.me`)

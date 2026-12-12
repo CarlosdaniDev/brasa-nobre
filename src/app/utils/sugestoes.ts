@@ -20,7 +20,20 @@ export function acompanhamentoSugerido(
   cardapio: Produto[],
 ): Produto | null {
   const temLanche = itens.some((i) => i.produto.categoria === 'burgers');
-  const jaTemBatata = itens.some((i) => i.produto.categoria !== 'burgers');
+  const jaTemBatata = itens.some(
+    (i) => i.produto.categoria === 'acompanhamentos' || i.produto.categoria === 'combos',
+  );
   if (!temLanche || jaTemBatata) return null;
   return cardapio.find((p) => p.categoria === 'acompanhamentos') ?? null;
+}
+
+/**
+ * Depois da batata, oferece uma bebida: se o pedido tem comida e nenhuma bebida,
+ * sugere a primeira bebida do cardápio.
+ */
+export function bebidaSugerida(itens: { produto: Produto }[], cardapio: Produto[]): Produto | null {
+  const temComida = itens.some((i) => i.produto.categoria !== 'bebidas');
+  const temBebida = itens.some((i) => i.produto.categoria === 'bebidas');
+  if (!temComida || temBebida) return null;
+  return cardapio.find((p) => p.categoria === 'bebidas') ?? null;
 }
