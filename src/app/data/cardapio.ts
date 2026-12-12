@@ -185,20 +185,21 @@ export const CARDAPIO: Produto[] = [
   {
     id: 'suco-laranja',
     nome: 'Suco de Laranja',
-    descricao: 'Laranja espremida na hora, sem açúcar e sem água. Copo de 500ml.',
-    preco: 12,
+    descricao: 'Laranja espremida na hora, sem açúcar e sem água. Vai em garrafa lacrada de 300ml.',
+    preco: 10,
     categoria: 'bebidas',
     imagem: 'img/suco.webp',
-    ingredientes: ['Laranja espremida na hora', 'Sem açúcar', 'Copo de 500ml'],
+    ingredientes: ['Laranja espremida na hora', 'Sem açúcar', 'Garrafa lacrada de 300ml'],
   },
   {
     id: 'limonada',
     nome: 'Limonada da Casa',
-    descricao: 'Limão espremido na hora, rodelas de limão e muito gelo. Copo de 500ml.',
-    preco: 13,
+    descricao:
+      'Limão espremido na hora e um toque de açúcar. Vai em garrafa lacrada de 300ml, bem gelada.',
+    preco: 10,
     categoria: 'bebidas',
     imagem: 'img/limonada.webp',
-    ingredientes: ['Limão espremido na hora', 'Rodelas de limão', 'Gelo', 'Copo de 500ml'],
+    ingredientes: ['Limão espremido na hora', 'Toque de açúcar', 'Garrafa lacrada de 300ml'],
   },
   {
     id: 'agua',
