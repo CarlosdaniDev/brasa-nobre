@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, effect, inject, input, linkedSignal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
@@ -11,7 +12,7 @@ import { sugestoesPara } from '../../utils/sugestoes';
 
 @Component({
   selector: 'app-produto-detalhe',
-  imports: [RouterLink, ProdutoCard],
+  imports: [NgOptimizedImage, RouterLink, ProdutoCard],
   templateUrl: './produto-detalhe.html',
   styleUrl: './produto-detalhe.css',
 })

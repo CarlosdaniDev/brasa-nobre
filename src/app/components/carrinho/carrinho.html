@@ -30,7 +30,9 @@
         Abrimos o WhatsApp com tudo escrito. É só tocar em enviar por lá e aguardar a confirmação.
       </p>
       @if (!loja().aberto) {
-        <p class="aviso-fechado">Estamos fechados agora. Respondemos {{ loja().proximaAbertura }}.</p>
+        <p class="aviso-fechado">
+          Estamos fechados agora. Respondemos {{ loja().proximaAbertura }}.
+        </p>
       }
       <button type="button" class="botao botao-ouro" (click)="novoPedido()">
         Fazer outro pedido
@@ -59,7 +61,9 @@
         <p class="rotulo-campo">Confira a mensagem que vai para o nosso WhatsApp:</p>
         <div class="bolha">
           @for (linha of linhasMensagem(); track $index) {
-            <span [class.negrito]="linha.negrito" [class.italico]="linha.italico">{{ linha.texto }}</span>
+            <span [class.negrito]="linha.negrito" [class.italico]="linha.italico">{{
+              linha.texto
+            }}</span>
           }
         </div>
         @if (!loja().aberto) {
@@ -88,8 +92,8 @@
       <div class="rolagem">
         @if (!loja().aberto) {
           <p class="aviso-fechado">
-            Estamos fechados agora ({{ loja().texto.toLowerCase() }}). Você pode mandar o pedido
-            mesmo assim.
+            Estamos fechados agora. Abrimos {{ loja().proximaAbertura }}, mas você já pode mandar o
+            pedido.
           </p>
         }
         <ul class="itens">
@@ -129,7 +133,8 @@
             <img [src]="extra.imagem" alt="" />
             <div>
               <span>Que tal uma batata?</span>
-              <strong>{{ extra.nome }} · {{ formatar(extra.preco) }}</strong>
+              <strong>{{ extra.nome }}</strong>
+              <small>{{ formatar(extra.preco) }}</small>
             </div>
             <button
               type="button"
@@ -250,7 +255,9 @@
               aria-describedby="erro-troco"
             />
             @if (trocoBaixo()) {
-              <em id="erro-troco">O valor precisa ser maior que o total ({{ formatar(total()) }}).</em>
+              <em id="erro-troco"
+                >O valor precisa ser maior que o total ({{ formatar(total()) }}).</em
+              >
             }
           </div>
         }

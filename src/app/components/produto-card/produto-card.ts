@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, ElementRef, computed, inject, input, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Produto } from '../../models/produto';
@@ -6,7 +7,7 @@ import { formatarPreco } from '../../utils/pedido';
 
 @Component({
   selector: 'app-produto-card',
-  imports: [RouterLink],
+  imports: [NgOptimizedImage, RouterLink],
   templateUrl: './produto-card.html',
   styleUrl: './produto-card.css',
 })
