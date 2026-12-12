@@ -7,6 +7,8 @@ import {
   formatarPreco,
   linkWhatsApp,
   montarMensagem,
+  sugestoesDeTroco,
+  valorDoTroco,
 } from './pedido';
 
 const smash = CARDAPIO.find((p) => p.id === 'smash-nobre')!;
@@ -72,12 +74,32 @@ describe('pedido', () => {
     expect(msg).not.toContain('Entrega:');
     expect(msg).toContain('*Total: R$ 106,00*');
     expect(msg).toContain('Vou retirar no balcão');
-    expect(msg).toContain('Pagamento: Dinheiro (troco para R$ 150)');
+    expect(msg).toContain('Pagamento: Dinheiro (troco para R$ 150,00)');
     expect(msg).toContain('Observação: sem cebola');
   });
 
   it('gera o link do WhatsApp com o número e o texto codificado', () => {
     const link = linkWhatsApp('Olá & tchau');
     expect(link).toBe('https://wa.me/5531995312787?text=Ol%C3%A1%20%26%20tchau');
+  });
+
+  it('lê o valor do troco em vários formatos', () => {
+    expect(valorDoTroco('100')).toBe(100);
+    expect(valorDoTroco('R$ 100')).toBe(100);
+    expect(valorDoTroco('100,50')).toBe(100.5);
+    expect(valorDoTroco('1.000')).toBe(1000);
+    expect(valorDoTroco('')).toBeNull();
+    expect(valorDoTroco('cem')).toBeNull();
+  });
+
+  it('sugere notas maiores que o total', () => {
+    expect(sugestoesDeTroco(51)).toEqual([60, 100, 150]);
+    expect(sugestoesDeTroco(40)).toEqual([50, 100, 150]);
+    expect(sugestoesDeTroco(120)).toEqual([130, 150, 200]);
+  });
+
+  it('dinheiro sem troco avisa que não precisa', () => {
+    const msg = montarMensagem(itens, { ...cliente, pagamento: 'dinheiro', troco: '' });
+    expect(msg).toContain('Pagamento: Dinheiro (não precisa de troco)');
   });
 });

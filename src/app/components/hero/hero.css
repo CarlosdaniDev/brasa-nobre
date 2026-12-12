@@ -160,3 +160,8 @@ h1 em {
     font-size: 28px;
   }
 }
+
+.selo-hero {
+  display: block;
+  margin-bottom: 18px;
+}

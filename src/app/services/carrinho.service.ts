@@ -5,10 +5,20 @@ import { calcularSubtotal } from '../utils/pedido';
 import { chaveDoItem, escolhasPadrao, normalizarEscolhas } from '../utils/personalizacao';
 
 const CHAVE_STORAGE = 'brasa-nobre:carrinho';
+const CHAVE_ULTIMO = 'brasa-nobre:ultimo-pedido';
+
+/** Formato salvo no navegador: só o id do produto, a quantidade e as escolhas. */
+interface ItemSalvo {
+  id: string;
+  quantidade: number;
+  escolhas?: Escolhas;
+}
 
 @Injectable({ providedIn: 'root' })
 export class CarrinhoService {
-  readonly itens = signal<ItemCarrinho[]>(this.carregar());
+  readonly itens = signal<ItemCarrinho[]>(this.carregar(CHAVE_STORAGE));
+  /** O último pedido enviado pelo WhatsApp, para o botão "Pedir de novo". */
+  readonly ultimoPedido = signal<ItemCarrinho[]>(this.carregar(CHAVE_ULTIMO));
   readonly aberto = signal(false);
   readonly ultimoAdicionado = signal<Produto | null>(null);
 
@@ -20,16 +30,7 @@ export class CarrinhoService {
   constructor() {
     // Salva o carrinho no navegador sempre que ele mudar.
     effect(() => {
-      const resumo = this.itens().map((i) => ({
-        id: i.produto.id,
-        quantidade: i.quantidade,
-        escolhas: i.escolhas,
-      }));
-      try {
-        localStorage.setItem(CHAVE_STORAGE, JSON.stringify(resumo));
-      } catch {
-        // Sem localStorage (ex: aba anônima): o carrinho só não fica salvo.
-      }
+      this.salvar(CHAVE_STORAGE, this.itens());
     });
   }
 
@@ -78,6 +79,17 @@ export class CarrinhoService {
     this.itens.set([]);
   }
 
+  /** Chamado quando o pedido vai para o WhatsApp: guarda uma cópia para repetir depois. */
+  guardarComoUltimo(): void {
+    this.ultimoPedido.set(this.itens());
+    this.salvar(CHAVE_ULTIMO, this.itens());
+  }
+
+  /** Coloca no carrinho os mesmos itens do último pedido. */
+  pedirDeNovo(): void {
+    this.itens.set(this.ultimoPedido());
+  }
+
   abrir(): void {
     this.aberto.set(true);
   }
@@ -86,13 +98,22 @@ export class CarrinhoService {
     this.aberto.set(false);
   }
 
-  private carregar(): ItemCarrinho[] {
+  private salvar(chave: string, itens: ItemCarrinho[]): void {
+    const resumo: ItemSalvo[] = itens.map((i) => ({
+      id: i.produto.id,
+      quantidade: i.quantidade,
+      escolhas: i.escolhas,
+    }));
     try {
-      const salvo = JSON.parse(localStorage.getItem(CHAVE_STORAGE) ?? '[]') as {
-        id: string;
-        quantidade: number;
-        escolhas?: Escolhas;
-      }[];
+      localStorage.setItem(chave, JSON.stringify(resumo));
+    } catch {
+      // Sem localStorage (ex: aba anônima): o carrinho só não fica salvo.
+    }
+  }
+
+  private carregar(chave: string): ItemCarrinho[] {
+    try {
+      const salvo = JSON.parse(localStorage.getItem(chave) ?? '[]') as ItemSalvo[];
       return salvo.flatMap(({ id, quantidade, escolhas }) => {
         const produto = CARDAPIO.find((p) => p.id === id);
         if (!produto || !(quantidade > 0)) return [];
