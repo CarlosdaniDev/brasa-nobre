@@ -1,4 +1,4 @@
-export type Categoria = 'burgers' | 'combos' | 'acompanhamentos';
+export type Categoria = 'burgers' | 'combos' | 'acompanhamentos' | 'bebidas';
 export type PontoCarne = 'mal' | 'ponto' | 'bem';
 
 export interface Produto {

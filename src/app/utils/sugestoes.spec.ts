@@ -1,5 +1,5 @@
 import { CARDAPIO } from '../data/cardapio';
-import { acompanhamentoSugerido, sugestoesPara } from './sugestoes';
+import { acompanhamentoSugerido, bebidaSugerida, sugestoesPara } from './sugestoes';
 
 describe('sugestoesPara', () => {
   it('sugere 3 itens de outras categorias e nunca o próprio', () => {
@@ -29,7 +29,26 @@ describe('acompanhamentoSugerido', () => {
     expect(acompanhamentoSugerido([{ produto: lanche }, { produto: combo }], CARDAPIO)).toBeNull();
   });
 
+  it('bebida não conta como batata', () => {
+    const coca = CARDAPIO.find((p) => p.id === 'coca-cola')!;
+    expect(acompanhamentoSugerido([{ produto: lanche }, { produto: coca }], CARDAPIO)).toBe(fritas);
+  });
+
   it('não sugere com o carrinho vazio', () => {
     expect(acompanhamentoSugerido([], CARDAPIO)).toBeNull();
+  });
+});
+
+describe('bebidaSugerida', () => {
+  const combo = CARDAPIO.find((p) => p.id === 'combo-nobre')!;
+  const coca = CARDAPIO.find((p) => p.id === 'coca-cola')!;
+
+  it('sugere bebida quando tem comida e nada para beber', () => {
+    expect(bebidaSugerida([{ produto: combo }], CARDAPIO)).toBe(coca);
+  });
+
+  it('não sugere se já tem bebida ou se o pedido está vazio', () => {
+    expect(bebidaSugerida([{ produto: combo }, { produto: coca }], CARDAPIO)).toBeNull();
+    expect(bebidaSugerida([], CARDAPIO)).toBeNull();
   });
 });

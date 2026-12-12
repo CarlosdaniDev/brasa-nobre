@@ -28,7 +28,7 @@ import {
   sugestoesDeTroco,
   valorDoTroco,
 } from '../../utils/pedido';
-import { acompanhamentoSugerido } from '../../utils/sugestoes';
+import { acompanhamentoSugerido, bebidaSugerida } from '../../utils/sugestoes';
 
 /** Em que passo o painel está: montando o pedido, revisando a mensagem ou já enviado. */
 type Etapa = 'pedido' | 'revisao' | 'enviado';
@@ -91,9 +91,14 @@ export class Carrinho {
     return troco !== null && troco < this.total();
   });
 
-  protected readonly sugestao = computed(() =>
-    acompanhamentoSugerido(this.carrinho.itens(), CARDAPIO),
-  );
+  /** Primeiro oferece batata; se já tem batata (ou combo), oferece uma bebida. */
+  protected readonly sugestao = computed(() => {
+    const itens = this.carrinho.itens();
+    const batata = acompanhamentoSugerido(itens, CARDAPIO);
+    if (batata) return { produto: batata, frase: 'Que tal uma batata?' };
+    const bebida = bebidaSugerida(itens, CARDAPIO);
+    return bebida ? { produto: bebida, frase: 'Vai uma bebida gelada?' } : null;
+  });
 
   /** Resumo curto do último pedido, ex: "2x Smash Nobre, 1x Fritas da Casa". */
   protected readonly resumoUltimo = computed(() =>

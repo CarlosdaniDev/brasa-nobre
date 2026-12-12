@@ -4,6 +4,7 @@ export const CATEGORIAS: { id: Categoria; nome: string }[] = [
   { id: 'burgers', nome: 'Burgers' },
   { id: 'combos', nome: 'Combos' },
   { id: 'acompanhamentos', nome: 'Acompanhamentos' },
+  { id: 'bebidas', nome: 'Bebidas' },
 ];
 
 /** Adicionais que qualquer lanche ou combo pode receber. */
@@ -161,5 +162,51 @@ export const CARDAPIO: Produto[] = [
     categoria: 'acompanhamentos',
     imagem: 'img/rustica.webp',
     ingredientes: ['Batata com casca', 'Páprica defumada', 'Ervas'],
+  },
+  {
+    id: 'coca-cola',
+    nome: 'Coca-Cola',
+    descricao:
+      'Lata de 350ml, servida bem gelada. Também temos a versão Zero, é só pedir na observação.',
+    preco: 7,
+    categoria: 'bebidas',
+    imagem: 'img/coca.webp',
+    ingredientes: ['Lata de 350ml', 'Servida gelada'],
+  },
+  {
+    id: 'guarana',
+    nome: 'Guaraná',
+    descricao: 'Lata de 350ml do refrigerante mais brasileiro que existe, sempre gelado.',
+    preco: 7,
+    categoria: 'bebidas',
+    imagem: 'img/guarana.webp',
+    ingredientes: ['Lata de 350ml', 'Servido gelado'],
+  },
+  {
+    id: 'suco-laranja',
+    nome: 'Suco de Laranja',
+    descricao: 'Laranja espremida na hora, sem açúcar e sem água. Copo de 500ml.',
+    preco: 12,
+    categoria: 'bebidas',
+    imagem: 'img/suco.webp',
+    ingredientes: ['Laranja espremida na hora', 'Sem açúcar', 'Copo de 500ml'],
+  },
+  {
+    id: 'limonada',
+    nome: 'Limonada da Casa',
+    descricao: 'Limão espremido na hora, rodelas de limão e muito gelo. Copo de 500ml.',
+    preco: 13,
+    categoria: 'bebidas',
+    imagem: 'img/limonada.webp',
+    ingredientes: ['Limão espremido na hora', 'Rodelas de limão', 'Gelo', 'Copo de 500ml'],
+  },
+  {
+    id: 'agua',
+    nome: 'Água Mineral',
+    descricao: 'Garrafa de 500ml, com ou sem gás. Diga qual prefere na observação do pedido.',
+    preco: 5,
+    categoria: 'bebidas',
+    imagem: 'img/agua.webp',
+    ingredientes: ['Garrafa de 500ml', 'Com ou sem gás'],
   },
 ];
