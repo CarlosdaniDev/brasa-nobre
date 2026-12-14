@@ -32,10 +32,23 @@ export function calcularSubtotal(itens: ItemCarrinho[]): number {
   return itens.reduce((soma, item) => soma + precoDoItem(item), 0);
 }
 
-export function montarMensagem(itens: ItemCarrinho[], cliente: DadosCliente): string {
+/** Número do pedido e link da página de acompanhamento, quando o pedido foi salvo no banco. */
+export interface Acompanhamento {
+  codigo: string;
+  link: string;
+}
+
+export function montarMensagem(
+  itens: ItemCarrinho[],
+  cliente: DadosCliente,
+  acompanhamento?: Acompanhamento,
+): string {
   const subtotal = calcularSubtotal(itens);
   const taxa = cliente.entrega === 'entrega' ? TAXA_ENTREGA : 0;
-  const linhas: string[] = ['*Novo pedido - Brasa Nobre*', ''];
+  const titulo = acompanhamento
+    ? `*Novo pedido ${acompanhamento.codigo} - Brasa Nobre*`
+    : '*Novo pedido - Brasa Nobre*';
+  const linhas: string[] = [titulo, ''];
 
   for (const item of itens) {
     const total = formatarPreco(precoDoItem(item));
@@ -66,6 +79,7 @@ export function montarMensagem(itens: ItemCarrinho[], cliente: DadosCliente): st
   linhas.push(`Pagamento: ${pagamento}`);
 
   if (cliente.observacao.trim()) linhas.push(`Observação: ${cliente.observacao.trim()}`);
+  if (acompanhamento) linhas.push('', `Acompanhe o pedido: ${acompanhamento.link}`);
 
   return linhas.join('\n');
 }

@@ -27,6 +27,8 @@ O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site 
 - Tela de revisão: mostra a mensagem exata antes de abrir o WhatsApp
 - Lembra nome e endereço para o próximo pedido (com opção de não lembrar) e botão **Pedir de novo** com o último pedido
 - Mensagem montada e enviada para o WhatsApp (`wa.me`)
+- **Acompanhamento do pedido**: ao confirmar, o pedido é salvo no banco (Supabase), ganha um número (#0042) e um link `/pedido/:id` que vai junto na mensagem do WhatsApp. A página mostra cada passo (recebido, em preparo, saiu para entrega, entregue) e atualiza sozinha, ao vivo (Supabase Realtime). Se o banco cair, o pedido segue só pelo WhatsApp
+- **Painel da cozinha** (`/cozinha`, com login): a equipe vê os pedidos do dia em colunas, recebe os novos na hora e avança o status com um toque
 - Layout responsivo (pensado primeiro para celular)
 - Fontes servidas pelo próprio site (`@fontsource`) e imagens com `NgOptimizedImage`
 - Animações suaves que respeitam a opção do sistema "reduzir movimento" (`prefers-reduced-motion`)
@@ -39,6 +41,7 @@ O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site 
 - Angular Router
 - TypeScript
 - CSS puro (sem framework de UI)
+- Supabase (Postgres, Auth, Realtime) com regras de acesso no banco (RLS)
 - Vitest
 - GitHub Actions + GitHub Pages
 
@@ -48,12 +51,19 @@ O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site 
 src/app/
 ├── components/      # topo, hero, cardápio, card do produto, carrinho, aviso, rodapé
 ├── data/            # cardapio.ts: lista de produtos e preços
-├── pages/           # inicio e produto-detalhe (uma por rota)
+├── pages/           # inicio, produto-detalhe, acompanhar e cozinha (uma por rota)
 ├── directives/      # revelar: animação quando a seção aparece na tela
 ├── models/          # tipos Produto e ItemCarrinho
 ├── services/        # carrinho.service.ts: estado do carrinho com signals
 └── utils/           # pedido, personalizacao e sugestoes: funções puras e testadas
 ```
+
+### Banco de pedidos (Supabase)
+
+As tabelas e regras ficam em `supabase/migrations/0001_pedidos.sql`. O cliente (sem login) só consegue
+**criar** um pedido (e só no horário de pedidos) e **ler um pedido pelo id do link**, sem endereço.
+Listar e mudar pedidos só é possível para quem está logado e cadastrado na tabela `equipe`.
+O endereço e a chave pública ficam em `src/app/supabase.config.ts`; com eles vazios o site funciona só com o WhatsApp.
 
 Para trocar o número do WhatsApp, edite `WHATSAPP_NUMERO` em `src/app/utils/pedido.ts`.
 Para mudar lanches e preços, edite `src/app/data/cardapio.ts`.

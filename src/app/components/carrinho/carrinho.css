@@ -500,3 +500,21 @@ h2 {
     padding-right: 18px;
   }
 }
+
+/* Acompanhamento do pedido */
+.link-whatsapp {
+  color: var(--suave);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link-whatsapp:hover {
+  color: var(--texto);
+}
+
+.nota-acompanhar {
+  margin-top: 12px;
+  color: var(--suave);
+  font-size: 14px;
+}

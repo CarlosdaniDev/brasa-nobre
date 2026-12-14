@@ -18,14 +18,23 @@
       <a routerLink="/" fragment="nossa-brasa">Nossa brasa</a>
       <a href="#contato" (click)="irParaContato($event)">Contato</a>
     </nav>
-    <button class="botao-carrinho" type="button" (click)="carrinho.abrir()">
-      <span class="texto">Seu pedido</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true" class="icone">
-        <path d="M6 7h12l-1 13H7L6 7Z" fill="none" stroke="currentColor" stroke-width="1.6" />
-        <path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6" />
-      </svg>
-      <b [class.pulsa]="carrinho.quantidadeTotal() > 0">{{ carrinho.quantidadeTotal() }}</b>
-      <span class="sr-only">itens no pedido</span>
-    </button>
+    <div class="direita">
+      @if (ultimoPedido(); as pedido) {
+        <a class="atalho-pedido" [routerLink]="['/pedido', pedido.id]">
+          <span class="ponto" aria-hidden="true"></span>
+          <span class="sr-only">Acompanhar pedido</span>
+          {{ codigo(pedido.codigo) }}
+        </a>
+      }
+      <button class="botao-carrinho" type="button" (click)="carrinho.abrir()">
+        <span class="texto">Seu pedido</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icone">
+          <path d="M6 7h12l-1 13H7L6 7Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+        <b [class.pulsa]="carrinho.quantidadeTotal() > 0">{{ carrinho.quantidadeTotal() }}</b>
+        <span class="sr-only">itens no pedido</span>
+      </button>
+    </div>
   </div>
 </header>
