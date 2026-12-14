@@ -102,4 +102,13 @@ describe('pedido', () => {
     const msg = montarMensagem(itens, { ...cliente, pagamento: 'dinheiro', troco: '' });
     expect(msg).toContain('Pagamento: Dinheiro (não precisa de troco)');
   });
+
+  it('com acompanhamento, põe o número no título e o link no fim', () => {
+    const mensagem = montarMensagem(itens, cliente, {
+      codigo: '#0042',
+      link: 'https://exemplo.com/pedido/abc',
+    });
+    expect(mensagem.split('\n')[0]).toBe('*Novo pedido #0042 - Brasa Nobre*');
+    expect(mensagem.endsWith('Acompanhe o pedido: https://exemplo.com/pedido/abc')).toBe(true);
+  });
 });

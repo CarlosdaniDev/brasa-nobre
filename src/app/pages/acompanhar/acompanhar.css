@@ -1,0 +1,277 @@
+.pagina {
+  padding-top: 120px;
+  padding-bottom: 110px;
+  min-height: 80vh;
+}
+
+.voltar {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--suave);
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 28px;
+}
+
+.voltar:hover {
+  color: var(--texto);
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 24px;
+  padding: 36px;
+}
+
+.vazio {
+  max-width: 520px;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.vazio[role='status'] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--suave);
+}
+
+.vazio h1 {
+  font-family: var(--serifa);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.vazio p {
+  color: var(--suave);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.sobretitulo {
+  color: var(--ouro);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.principal h1 {
+  font-family: var(--serifa);
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 8px 0 12px;
+}
+
+.frase {
+  color: var(--suave);
+  font-size: 17px;
+  max-width: 460px;
+}
+
+.frase strong {
+  color: var(--texto);
+}
+
+/* Linha do tempo: uma bolinha por passo, ligadas por um traço. */
+.passos {
+  list-style: none;
+  margin: 34px 0 0;
+  display: grid;
+  gap: 0;
+}
+
+.passos li {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 30px;
+  color: var(--suave);
+}
+
+.passos li:last-child {
+  padding-bottom: 0;
+}
+
+/* O traço entre uma bolinha e a próxima. */
+.passos li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 34px;
+  bottom: 0;
+  width: 2px;
+  background: var(--linha-forte);
+}
+
+.passos li.feito:not(:last-child)::after {
+  background: var(--ouro);
+}
+
+.bolinha {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--linha-forte);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--fundo-2);
+}
+
+.feito .bolinha {
+  background: var(--ouro);
+  border-color: var(--ouro);
+  color: #1a1208;
+}
+
+.atual .bolinha {
+  border-color: var(--brasa);
+  background: radial-gradient(circle, var(--brasa) 0 34%, var(--fundo-2) 36%);
+}
+
+.feito,
+.atual {
+  color: var(--texto);
+}
+
+.atual .nome {
+  font-weight: 600;
+  color: var(--ouro-claro);
+}
+
+.hora {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: var(--suave);
+}
+
+.ao-vivo {
+  margin-top: 30px;
+  font-size: 13px;
+  color: var(--suave);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ao-vivo span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+}
+
+.resumo h2 {
+  font-family: var(--serifa);
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.itens {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.itens li {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.itens small {
+  display: block;
+  color: var(--suave);
+  font-size: 13px;
+}
+
+.qtd {
+  color: var(--ouro);
+  font-weight: 600;
+}
+
+.preco {
+  font-variant-numeric: tabular-nums;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  color: var(--suave);
+  font-size: 15px;
+  padding: 4px 0;
+}
+
+.linha.total {
+  color: var(--texto);
+  font-weight: 700;
+  font-size: 18px;
+  padding-top: 10px;
+}
+
+.ajuda {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.girando {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--linha-forte);
+  border-top-color: var(--ouro);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .girando {
+    animation: girar 0.8s linear infinite;
+  }
+
+  .atual .bolinha {
+    animation: pulsar 1.8s ease-in-out infinite;
+  }
+
+  .ao-vivo span {
+    animation: pulsar 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes pulsar {
+  50% {
+    box-shadow: 0 0 0 7px rgba(226, 103, 47, 0.18);
+  }
+}
+
+@media (max-width: 860px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+
+  .cartao {
+    padding: 26px 22px;
+  }
+}

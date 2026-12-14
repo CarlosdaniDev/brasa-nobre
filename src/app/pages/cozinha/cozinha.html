@@ -1,0 +1,149 @@
+<div class="cozinha">
+  @if (!disponivel) {
+    <div class="caixa">
+      <h1>Cozinha</h1>
+      <p>O banco de pedidos ainda não foi configurado neste site.</p>
+    </div>
+  } @else if (verificando()) {
+    <div class="caixa" role="status">Carregando…</div>
+  } @else if (!usuario()) {
+    <form class="caixa login" [formGroup]="login" (ngSubmit)="entrar()" novalidate>
+      <p class="sobretitulo">Área da equipe</p>
+      <h1>Cozinha</h1>
+      <label>
+        <span>E-mail</span>
+        <input type="email" formControlName="email" autocomplete="username" />
+      </label>
+      <label>
+        <span>Senha</span>
+        <input type="password" formControlName="senha" autocomplete="current-password" />
+      </label>
+      @if (erroLogin()) {
+        <p class="erro" role="alert">{{ erroLogin() }}</p>
+      }
+      <button type="submit" class="botao botao-ouro" [disabled]="entrando()">
+        {{ entrando() ? 'Entrando…' : 'Entrar' }}
+      </button>
+    </form>
+  } @else {
+    <header class="barra">
+      <div>
+        <p class="sobretitulo">Cozinha · pedidos de hoje</p>
+        <h1>
+          {{
+            novos() ? novos() + (novos() === 1 ? ' pedido novo' : ' pedidos novos') : 'Tudo em dia'
+          }}
+        </h1>
+      </div>
+      <div class="usuario">
+        <span>{{ usuario() }}</span>
+        <button type="button" class="botao botao-contorno pequeno" (click)="sair()">Sair</button>
+      </div>
+    </header>
+
+    @if (semPermissao()) {
+      <p class="alerta" role="alert">
+        Este usuário entrou, mas não está na equipe da cozinha. Peça para cadastrar o seu e-mail.
+      </p>
+    }
+    @if (erroLista()) {
+      <p class="alerta" role="alert">Sem conexão com o banco. Tentando de novo…</p>
+    }
+
+    <div class="colunas">
+      @for (coluna of colunas(); track coluna.status) {
+        <section class="coluna" [attr.aria-labelledby]="'col-' + coluna.status">
+          <h2 [id]="'col-' + coluna.status">
+            {{ coluna.titulo }} <span class="contador">{{ coluna.pedidos.length }}</span>
+          </h2>
+          @for (pedido of coluna.pedidos; track pedido.id) {
+            <article class="pedido" [class.novo]="ehNovo(pedido)">
+              <header>
+                <strong class="numero">{{ codigo(pedido.codigo) }}</strong>
+                <span class="tempo" [class.atrasado]="minutosDesde(pedido.criado_em) >= 40">
+                  {{ hora(pedido.criado_em) }} · há {{ minutosDesde(pedido.criado_em) }} min
+                </span>
+              </header>
+              <p class="cliente">{{ pedido.nome }}</p>
+              <p class="entrega">
+                @if (pedido.entrega === 'entrega') {
+                  🛵 {{ pedido.endereco }}, {{ pedido.numero }} – {{ pedido.bairro }}
+                } @else {
+                  🏪 Retira no balcão
+                }
+              </p>
+              <ul class="itens">
+                @for (item of pedido.itens; track $index) {
+                  <li>
+                    <b>{{ item.quantidade }}x</b> {{ item.nome }}
+                    @if (item.detalhes) {
+                      <small>{{ item.detalhes }}</small>
+                    }
+                  </li>
+                }
+              </ul>
+              @if (pedido.observacao) {
+                <p class="obs">“{{ pedido.observacao }}”</p>
+              }
+              <p class="pagamento">
+                {{ pagamento[pedido.pagamento] }}
+                @if (pedido.troco) {
+                  · troco para {{ pedido.troco }}
+                }
+                · <b>{{ formatar(pedido.total) }}</b>
+              </p>
+              <div class="acoes">
+                @if (cancelando() === pedido.id) {
+                  <span>Cancelar o pedido?</span>
+                  <button type="button" class="botao pequeno perigo" (click)="cancelar(pedido)">
+                    Sim, cancelar
+                  </button>
+                  <button
+                    type="button"
+                    class="botao pequeno botao-contorno"
+                    (click)="cancelando.set(null)"
+                  >
+                    Não
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    class="botao botao-ouro pequeno"
+                    [disabled]="mudando().has(pedido.id)"
+                    (click)="avancar(pedido)"
+                  >
+                    {{ acao(pedido.status, pedido.entrega) }}
+                  </button>
+                  <button
+                    type="button"
+                    class="link-cancelar"
+                    [disabled]="mudando().has(pedido.id)"
+                    (click)="cancelando.set(pedido.id)"
+                  >
+                    Cancelar
+                  </button>
+                }
+              </div>
+            </article>
+          } @empty {
+            <p class="vazio">Nenhum pedido aqui.</p>
+          }
+        </section>
+      }
+    </div>
+
+    @if (finalizados().length) {
+      <details class="finalizados">
+        <summary>Finalizados hoje ({{ finalizados().length }})</summary>
+        <ul>
+          @for (pedido of finalizados(); track pedido.id) {
+            <li>
+              <b>{{ codigo(pedido.codigo) }}</b> {{ pedido.nome }} ·
+              {{ nomeStatus(pedido.status, pedido.entrega) }} · {{ formatar(pedido.total) }}
+            </li>
+          }
+        </ul>
+      </details>
+    }
+  }
+</div>

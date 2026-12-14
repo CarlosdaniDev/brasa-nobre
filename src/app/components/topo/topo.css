@@ -53,6 +53,38 @@
   color: var(--texto);
 }
 
+.direita {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Atalho para acompanhar o último pedido: "● #0042". */
+.atalho-pedido {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  background: rgba(13, 10, 8, 0.5);
+  backdrop-filter: blur(8px);
+  font: 600 14px var(--sans);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.atalho-pedido:hover {
+  border-color: var(--whatsapp);
+}
+
+.atalho-pedido .ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+}
+
 .botao-carrinho {
   display: flex;
   align-items: center;

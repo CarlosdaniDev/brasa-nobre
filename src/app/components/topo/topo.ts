@@ -2,6 +2,8 @@ import { ViewportScroller } from '@angular/common';
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CarrinhoService } from '../../services/carrinho.service';
+import { PedidosService } from '../../services/pedidos.service';
+import { formatarCodigo } from '../../utils/acompanhamento';
 
 @Component({
   selector: 'app-topo',
@@ -12,6 +14,9 @@ import { CarrinhoService } from '../../services/carrinho.service';
 export class Topo {
   protected readonly carrinho = inject(CarrinhoService);
   protected readonly rolou = signal(false);
+  /** Atalho para acompanhar o último pedido feito neste aparelho. */
+  protected readonly ultimoPedido = inject(PedidosService).ultimo;
+  protected readonly codigo = formatarCodigo;
 
   private readonly rolagem = inject(ViewportScroller);
 

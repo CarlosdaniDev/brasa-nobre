@@ -25,16 +25,36 @@
   @if (etapa() === 'enviado') {
     <div class="estado">
       <div class="icone-ok" aria-hidden="true">✓</div>
-      <h3>Pedido enviado!</h3>
-      <p>
-        Abrimos o WhatsApp com tudo escrito. É só tocar em enviar por lá e aguardar a confirmação.
-      </p>
+      @if (pedidoSalvo(); as salvo) {
+        <h3>Pedido {{ codigo(salvo.codigo) }} enviado!</h3>
+        <p>
+          Abrimos o WhatsApp com tudo escrito. Toque em enviar por lá e acompanhe aqui cada passo do
+          seu pedido.
+        </p>
+        <a class="botao botao-ouro" [routerLink]="['/pedido', salvo.id]" (click)="novoPedido()"
+          >Acompanhar pedido</a
+        >
+      } @else {
+        <h3>Pedido enviado!</h3>
+        <p>
+          Abrimos o WhatsApp com tudo escrito. É só tocar em enviar por lá e aguardar a confirmação.
+        </p>
+      }
+      <a class="link-whatsapp" [href]="linkEnviado()" target="_blank" rel="noopener"
+        >O WhatsApp não abriu? Toque aqui</a
+      >
       @if (!loja().aberto) {
         <p class="aviso-fechado">
           Abrimos {{ loja().proximaAbertura }}. Seu pedido sai assim que a cozinha abrir.
         </p>
       }
-      <button type="button" class="botao botao-ouro" (click)="novoPedido()">
+      <button
+        type="button"
+        class="botao"
+        [class.botao-ouro]="!pedidoSalvo()"
+        [class.botao-contorno]="pedidoSalvo()"
+        (click)="novoPedido()"
+      >
         Fazer outro pedido
       </button>
     </div>
@@ -45,6 +65,14 @@
       <a class="botao botao-ouro" routerLink="/" fragment="cardapio" (click)="carrinho.fechar()"
         >Ver cardápio</a
       >
+      @if (pedidos.ultimo(); as ultimo) {
+        <a
+          class="botao botao-contorno"
+          [routerLink]="['/pedido', ultimo.id]"
+          (click)="carrinho.fechar()"
+          >Acompanhar pedido {{ codigo(ultimo.codigo) }}</a
+        >
+      }
       @if (carrinho.ultimoPedido().length > 0) {
         <div class="de-novo">
           <span class="rotulo-campo">Seu último pedido</span>
@@ -66,6 +94,11 @@
             }}</span>
           }
         </div>
+        @if (pedidos.disponivel) {
+          <p class="nota-acompanhar">
+            Ao confirmar, seu pedido ganha um número e um link para você acompanhar o preparo.
+          </p>
+        }
         <ng-container *ngTemplateOutlet="avisoHorario" />
       </div>
       <div class="resumo">
@@ -77,13 +110,13 @@
           <button
             type="button"
             class="botao enviar"
-            [disabled]="!loja().aceitaPedidos"
+            [disabled]="!loja().aceitaPedidos || enviando()"
             (click)="confirmar()"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" [attr.d]="iconeWhatsApp" />
             </svg>
-            Confirmar e abrir WhatsApp
+            {{ enviando() ? 'Enviando…' : 'Confirmar e abrir WhatsApp' }}
           </button>
         </div>
       </div>

@@ -1,0 +1,116 @@
+<div class="container pagina">
+  <a class="voltar" routerLink="/" fragment="cardapio">
+    <span aria-hidden="true">←</span> Voltar ao cardápio
+  </a>
+
+  @switch (estado()) {
+    @case ('carregando') {
+      <div class="cartao vazio" role="status">
+        <span class="girando" aria-hidden="true"></span>
+        Buscando seu pedido…
+      </div>
+    }
+    @case ('nao-achou') {
+      <div class="cartao vazio">
+        <h1>Pedido não encontrado</h1>
+        <p>Confira se o link está completo. Ele chega junto com a mensagem do WhatsApp.</p>
+        <a class="botao botao-ouro" routerLink="/" fragment="cardapio">Ver cardápio</a>
+      </div>
+    }
+    @case ('erro') {
+      <div class="cartao vazio">
+        <h1>Não deu para carregar agora</h1>
+        <p>
+          O acompanhamento está fora do ar neste momento. Seu pedido continua valendo: fale com a
+          gente pelo WhatsApp.
+        </p>
+        <a class="botao botao-ouro" [href]="linkAjuda()" target="_blank" rel="noopener"
+          >Falar no WhatsApp</a
+        >
+      </div>
+    }
+    @case ('pronto') {
+      @if (pedido(); as pedido) {
+        <div class="grade">
+          <section class="cartao principal" aria-labelledby="titulo-pedido">
+            <p class="sobretitulo">Pedido {{ codigo() }}</p>
+            <h1 id="titulo-pedido">
+              @if (cancelado()) {
+                Pedido cancelado
+              } @else {
+                Oi, {{ pedido.nome }}!
+              }
+            </h1>
+            <p class="frase" role="status" aria-live="polite">
+              <strong>{{ nomeStatus() }}.</strong> {{ frase() }}
+            </p>
+
+            @if (!cancelado()) {
+              <ol class="passos">
+                @for (passo of passos(); track passo.status) {
+                  <li
+                    [class]="passo.estado"
+                    [attr.aria-current]="passo.estado === 'atual' ? 'step' : null"
+                  >
+                    <span class="bolinha" aria-hidden="true">
+                      @if (passo.estado === 'feito') {
+                        ✓
+                      }
+                    </span>
+                    <span class="nome">{{ passo.nome }}</span>
+                    <span class="hora">
+                      @if (passo.hora) {
+                        {{ passo.hora }}
+                      } @else if (passo.estado === 'falta') {
+                        <span class="sr-only">ainda não</span>
+                      }
+                    </span>
+                  </li>
+                }
+              </ol>
+              <p class="ao-vivo"><span aria-hidden="true"></span> Esta página atualiza sozinha.</p>
+            }
+          </section>
+
+          <aside class="cartao resumo" aria-labelledby="titulo-resumo">
+            <h2 id="titulo-resumo">Resumo</h2>
+            <ul class="itens">
+              @for (item of pedido.itens; track $index) {
+                <li>
+                  <span class="qtd">{{ item.quantidade }}x</span>
+                  <span>
+                    {{ item.nome }}
+                    @if (item.detalhes) {
+                      <small>{{ item.detalhes }}</small>
+                    }
+                  </span>
+                  <span class="preco">{{ formatar(item.preco) }}</span>
+                </li>
+              }
+            </ul>
+            <div class="linha">
+              <span>Subtotal</span><span>{{ formatar(pedido.subtotal) }}</span>
+            </div>
+            @if (pedido.entrega === 'entrega') {
+              <div class="linha">
+                <span>Entrega</span><span>{{ formatar(pedido.taxa) }}</span>
+              </div>
+            } @else {
+              <div class="linha"><span>Retirada no balcão</span><span>grátis</span></div>
+            }
+            <div class="linha total">
+              <span>Total</span><span>{{ formatar(pedido.total) }}</span>
+            </div>
+            <a
+              class="botao botao-contorno ajuda"
+              [href]="linkAjuda()"
+              target="_blank"
+              rel="noopener"
+              >Dúvida? Fale no WhatsApp</a
+            >
+          </aside>
+        </div>
+      }
+    }
+  }
+</div>

@@ -15,6 +15,8 @@ import { RouterLink } from '@angular/router';
 import { CARDAPIO } from '../../data/cardapio';
 import { CarrinhoService } from '../../services/carrinho.service';
 import { HorarioService } from '../../services/horario.service';
+import { PedidoCriado, PedidosService } from '../../services/pedidos.service';
+import { formatarCodigo, paraRegistro } from '../../utils/acompanhamento';
 import { esquecerCliente, lerCliente, salvarCliente } from '../../utils/memoria';
 import { descreverEscolhas, precoDoItem } from '../../utils/personalizacao';
 import {
@@ -48,6 +50,7 @@ interface LinhaMensagem {
 })
 export class Carrinho {
   protected readonly carrinho = inject(CarrinhoService);
+  protected readonly pedidos = inject(PedidosService);
   private readonly documento = inject(DOCUMENT);
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly painel = viewChild<ElementRef<HTMLElement>>('painel');
@@ -60,6 +63,13 @@ export class Carrinho {
   protected readonly etapa = signal<Etapa>('pedido');
   /** Pede uma confirmação antes de esvaziar, para ninguém apagar o pedido sem querer. */
   protected readonly confirmandoEsvaziar = signal(false);
+  /** Salvando o pedido no banco antes de abrir o WhatsApp. */
+  protected readonly enviando = signal(false);
+  /** Número e id do pedido salvo, para o botão "Acompanhar pedido". */
+  protected readonly pedidoSalvo = signal<PedidoCriado | null>(null);
+  /** Link do WhatsApp já montado, caso o navegador bloqueie a aba nova. */
+  protected readonly linkEnviado = signal('');
+  protected readonly codigo = formatarCodigo;
   protected readonly iconeWhatsApp =
     'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z';
 
@@ -189,20 +199,58 @@ export class Carrinho {
     this.focarPainel();
   }
 
-  /** Segundo clique: abre o WhatsApp com a mensagem pronta. */
-  protected confirmar(): void {
+  /**
+   * Segundo clique: salva o pedido (para o cliente acompanhar) e abre o WhatsApp com a mensagem.
+   * Se o banco não responder, o pedido segue só pelo WhatsApp, como antes.
+   */
+  protected async confirmar(): Promise<void> {
     // Fora do horário de pedidos (o relógio pode virar enquanto a pessoa revisa).
-    if (!this.loja().aceitaPedidos) return;
+    if (!this.loja().aceitaPedidos || this.enviando()) return;
     const cliente: DadosCliente = this.formulario.getRawValue();
+    const itens = this.carrinho.itens();
     if (this.lembrar.value) salvarCliente(cliente);
     else esquecerCliente();
+
+    let salvo: PedidoCriado | null = null;
+    let aba: Window | null = null;
+    if (this.pedidos.disponivel) {
+      // A aba precisa abrir já no clique, senão o navegador bloqueia. O endereço entra depois.
+      aba = window.open('', '_blank');
+      this.enviando.set(true);
+      try {
+        salvo = await this.pedidos.criar(paraRegistro(itens, cliente));
+      } catch {
+        salvo = null;
+      }
+      this.enviando.set(false);
+    }
+
+    const acompanhamento = salvo
+      ? { codigo: formatarCodigo(salvo.codigo), link: this.linkAcompanhar(salvo.id) }
+      : undefined;
+    const link = linkWhatsApp(montarMensagem(itens, cliente, acompanhamento));
+    if (aba) {
+      aba.opener = null;
+      aba.location.href = link;
+    } else {
+      window.open(link, '_blank', 'noopener');
+    }
+
+    if (salvo) this.pedidos.lembrar(salvo);
+    this.pedidoSalvo.set(salvo);
+    this.linkEnviado.set(link);
     this.carrinho.guardarComoUltimo();
-    window.open(linkWhatsApp(this.mensagem()), '_blank', 'noopener');
     this.etapa.set('enviado');
+  }
+
+  /** Endereço completo da página de acompanhamento, ex: https://.../brasa-nobre/pedido/<id>. */
+  private linkAcompanhar(id: string): string {
+    return new URL(`pedido/${id}`, this.documento.baseURI).href;
   }
 
   protected novoPedido(): void {
     this.carrinho.limpar();
+    this.pedidoSalvo.set(null);
     // Troco e observação são de cada pedido; nome e endereço continuam se a pessoa pediu para lembrar.
     this.formulario.patchValue({ troco: '', observacao: '' });
     if (!this.lembrar.value) this.formulario.reset();
