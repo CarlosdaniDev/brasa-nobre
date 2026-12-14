@@ -8,6 +8,6 @@
  * Se url ficar vazio, o site continua funcionando só com o WhatsApp.
  */
 export const SUPABASE = {
-  url: '',
-  chave: '',
+  url: 'https://dpembkbzdbrvollohrzl.supabase.co',
+  chave: 'sb_publishable_MpMmZZi6jNmSpe0-mBxu_Q_xhIkAIhI',
 };

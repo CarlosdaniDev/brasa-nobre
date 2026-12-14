@@ -69,14 +69,14 @@ as $$
 declare
   agora timestamp := now() at time zone 'America/Sao_Paulo';
   minutos integer := extract(hour from agora)::integer * 60 + extract(minute from agora)::integer;
-  taxa numeric := case when dados ->> 'entrega' = 'entrega' then 7 else 0 end;
-  subtotal numeric;
+  v_taxa numeric := case when dados ->> 'entrega' = 'entrega' then 7 else 0 end;
+  v_subtotal numeric;
 begin
   if extract(dow from agora) = 1 or minutos < 17 * 60 + 30 or minutos >= 23 * 60 + 30 then
     raise exception 'fora_do_horario' using errcode = 'P0001';
   end if;
 
-  select coalesce(sum((i ->> 'preco')::numeric), 0) into subtotal
+  select coalesce(sum((i ->> 'preco')::numeric), 0) into v_subtotal
   from jsonb_array_elements(dados -> 'itens') as i;
 
   return query
@@ -93,9 +93,9 @@ begin
     coalesce(trim(dados ->> 'troco'), ''),
     coalesce(trim(dados ->> 'observacao'), ''),
     dados -> 'itens',
-    subtotal,
-    taxa,
-    subtotal + taxa,
+    v_subtotal,
+    v_taxa,
+    v_subtotal + v_taxa,
     jsonb_build_object('recebido', now())
   )
   returning p.id, p.codigo;
