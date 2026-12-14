@@ -17,7 +17,12 @@ describe('Carrinho: formulário de entrega', () => {
     loja.set(statusDaLoja(new Date(2026, 11, 15, 20, 0)));
     TestBed.configureTestingModule({
       imports: [Carrinho],
-      providers: [provideRouter([]), { provide: HorarioService, useValue: { status: loja } }],
+      providers: [
+        provideRouter([]),
+        { provide: HorarioService, useValue: { status: loja } },
+        // Sem banco: o pedido vai só pelo WhatsApp (o caminho com banco é testado mais abaixo).
+        { provide: PedidosService, useValue: { disponivel: false, ultimo: signal(null) } },
+      ],
     });
     const carrinho = TestBed.inject(CarrinhoService);
     carrinho.adicionar(CARDAPIO[0]);
