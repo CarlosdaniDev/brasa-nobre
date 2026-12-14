@@ -41,4 +41,23 @@ describe('horario', () => {
   it('madrugada de domingo abre no mesmo dia', () => {
     expect(statusDaLoja(em(13, 2)).proximaAbertura).toBe('hoje às 18h');
   });
+
+  it('libera pedidos 30 minutos antes de abrir', () => {
+    expect(statusDaLoja(em(15, 17, 29)).aceitaPedidos).toBe(false);
+    const antes = statusDaLoja(em(15, 17, 30));
+    expect(antes.aceitaPedidos).toBe(true);
+    expect(antes.aberto).toBe(false);
+    expect(antes.texto).toBe('Abre às 18h · já aceitando pedidos');
+    expect(statusDaLoja(em(15, 21)).aceitaPedidos).toBe(true);
+  });
+
+  it('não aceita pedidos depois do expediente nem na segunda', () => {
+    expect(statusDaLoja(em(15, 23, 30)).aceitaPedidos).toBe(false);
+    expect(statusDaLoja(em(15, 23, 30)).liberaPedidos).toBe('amanhã às 17h30');
+    expect(statusDaLoja(em(15, 3)).liberaPedidos).toBe('hoje às 17h30');
+    const segunda = statusDaLoja(em(14, 17, 45));
+    expect(segunda.aceitaPedidos).toBe(false);
+    expect(segunda.liberaPedidos).toBe('amanhã às 17h30');
+    expect(statusDaLoja(em(13, 23, 50)).liberaPedidos).toBe('terça às 17h30');
+  });
 });
