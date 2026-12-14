@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ElementRef,
@@ -42,7 +42,7 @@ interface LinhaMensagem {
 
 @Component({
   selector: 'app-carrinho',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, NgTemplateOutlet],
   templateUrl: './carrinho.html',
   styleUrl: './carrinho.css',
 })
@@ -162,6 +162,7 @@ export class Carrinho {
 
   /** Primeiro clique: confere o formulário e mostra a mensagem para a pessoa revisar. */
   protected revisar(): void {
+    if (!this.loja().aceitaPedidos) return;
     if (this.formulario.invalid || this.trocoBaixo() || this.carrinho.itens().length === 0) {
       this.formulario.markAllAsTouched();
       // Leva a pessoa direto para o primeiro campo que precisa ser corrigido.
@@ -183,6 +184,8 @@ export class Carrinho {
 
   /** Segundo clique: abre o WhatsApp com a mensagem pronta. */
   protected confirmar(): void {
+    // Fora do horário de pedidos (o relógio pode virar enquanto a pessoa revisa).
+    if (!this.loja().aceitaPedidos) return;
     const cliente: DadosCliente = this.formulario.getRawValue();
     if (this.lembrar.value) salvarCliente(cliente);
     else esquecerCliente();

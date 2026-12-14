@@ -4,7 +4,11 @@ import { HorarioService } from '../../services/horario.service';
 @Component({
   selector: 'app-selo-horario',
   template: `
-    <span class="selo" [class.aberto]="status().aberto">
+    <span
+      class="selo"
+      [class.aberto]="status().aberto"
+      [class.pedidos]="status().aceitaPedidos && !status().aberto"
+    >
       <i aria-hidden="true"></i>{{ status().texto }}
     </span>
   `,
@@ -29,6 +33,13 @@ import { HorarioService } from '../../services/horario.service';
     }
     .aberto {
       color: var(--texto);
+    }
+    .pedidos {
+      color: var(--texto);
+    }
+    .pedidos i {
+      background: #f2c46b;
+      box-shadow: 0 0 0 4px rgba(242, 196, 107, 0.18);
     }
     .aberto i {
       background: #3ccf6e;

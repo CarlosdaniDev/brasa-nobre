@@ -301,6 +301,15 @@ h2 {
   filter: brightness(1.06);
 }
 
+/* Fora do horário: botão apagado e sem clique */
+.botao:disabled,
+.botao:disabled:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
 .enviar svg {
   width: 20px;
   height: 20px;

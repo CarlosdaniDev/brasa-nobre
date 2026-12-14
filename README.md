@@ -15,7 +15,7 @@ O cliente navega pelo cardápio, monta o pedido no carrinho e, no final, o site 
 
 - Cardápio com abas (Burgers, Combos, Acompanhamentos, Bebidas, Todos) que funcionam com as setas do teclado
 - Busca no cardápio: procura no nome, descrição e ingredientes, sem ligar para acentos
-- Selo **Aberto agora / Fechado** calculado pelo horário (terça a domingo, 18h às 23h30). Fora do horário, o carrinho avisa quando a casa abre
+- Selo **Aberto agora / Fechado** calculado pelo horário (terça a domingo, 18h às 23h30). Os pedidos só são aceitos de 17h30 (meia hora antes de abrir) até 23h30; fora disso o botão de enviar fica travado e o carrinho avisa quando os pedidos voltam
 - Página própria para cada item (ex: `/cardapio/smash-nobre`), com ingredientes e sugestões de "Combina com". Usa o **Router** do Angular com carregamento sob demanda (lazy loading)
 - Personalização do lanche: ponto da carne e adicionais que mudam o preço. O mesmo lanche com escolhas diferentes vira outra linha no carrinho, e as escolhas vão na mensagem do WhatsApp
 - Carrinho lateral: aumentar, diminuir e remover itens

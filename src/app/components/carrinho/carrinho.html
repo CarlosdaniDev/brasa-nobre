@@ -31,7 +31,7 @@
       </p>
       @if (!loja().aberto) {
         <p class="aviso-fechado">
-          Estamos fechados agora. Respondemos {{ loja().proximaAbertura }}.
+          Abrimos {{ loja().proximaAbertura }}. Seu pedido sai assim que a cozinha abrir.
         </p>
       }
       <button type="button" class="botao botao-ouro" (click)="novoPedido()">
@@ -66,11 +66,7 @@
             }}</span>
           }
         </div>
-        @if (!loja().aberto) {
-          <p class="aviso-fechado">
-            Estamos fechados agora. Pode mandar: respondemos {{ loja().proximaAbertura }}.
-          </p>
-        }
+        <ng-container *ngTemplateOutlet="avisoHorario" />
       </div>
       <div class="resumo">
         <div class="linha total">
@@ -78,7 +74,12 @@
         </div>
         <div class="acoes-revisao">
           <button type="button" class="botao botao-contorno" (click)="editar()">Editar</button>
-          <button type="button" class="botao enviar" (click)="confirmar()">
+          <button
+            type="button"
+            class="botao enviar"
+            [disabled]="!loja().aceitaPedidos"
+            (click)="confirmar()"
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" [attr.d]="iconeWhatsApp" />
             </svg>
@@ -90,12 +91,7 @@
   } @else {
     <form class="conteudo" [formGroup]="formulario" (ngSubmit)="revisar()" novalidate>
       <div class="rolagem">
-        @if (!loja().aberto) {
-          <p class="aviso-fechado">
-            Estamos fechados agora. Abrimos {{ loja().proximaAbertura }}, mas você já pode mandar o
-            pedido.
-          </p>
-        }
+        <ng-container *ngTemplateOutlet="avisoHorario" />
         <ul class="itens">
           @for (item of carrinho.itens(); track item.chave) {
             <li class="item">
@@ -288,10 +284,30 @@
         <div class="linha total">
           <span>Total</span><span>{{ formatar(total()) }}</span>
         </div>
-        <button type="submit" class="botao botao-ouro largo">
-          Revisar pedido <span aria-hidden="true">→</span>
-        </button>
+        @if (loja().aceitaPedidos) {
+          <button type="submit" class="botao botao-ouro largo">
+            Revisar pedido <span aria-hidden="true">→</span>
+          </button>
+        } @else {
+          <button type="submit" class="botao botao-ouro largo" disabled>
+            Pedidos liberados {{ loja().liberaPedidos }}
+          </button>
+        }
       </div>
     </form>
   }
 </div>
+
+<!-- Aviso de horário: fechado (não aceita pedido) ou meia hora antes de abrir (já aceita). -->
+<ng-template #avisoHorario>
+  @if (!loja().aceitaPedidos) {
+    <p class="aviso-fechado" role="status">
+      Estamos fechados agora. Os pedidos são liberados {{ loja().liberaPedidos }}, meia hora antes
+      de abrirmos. Pode montar seu pedido, ele fica guardado aqui.
+    </p>
+  } @else if (!loja().aberto) {
+    <p class="aviso-fechado">
+      Abrimos às 18h, mas já pode mandar: seu pedido sai assim que a cozinha abrir.
+    </p>
+  }
+</ng-template>

@@ -1,13 +1,23 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { CARDAPIO } from '../../data/cardapio';
 import { CarrinhoService } from '../../services/carrinho.service';
+import { HorarioService } from '../../services/horario.service';
+import { statusDaLoja } from '../../utils/horario';
 import { Carrinho } from './carrinho';
+
+/** Relógio de mentira: por padrão, terça (15/12/2026) às 20h, com a casa aberta. */
+const loja = signal(statusDaLoja(new Date(2026, 11, 15, 20, 0)));
 
 describe('Carrinho: formulário de entrega', () => {
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({ imports: [Carrinho], providers: [provideRouter([])] });
+    loja.set(statusDaLoja(new Date(2026, 11, 15, 20, 0)));
+    TestBed.configureTestingModule({
+      imports: [Carrinho],
+      providers: [provideRouter([]), { provide: HorarioService, useValue: { status: loja } }],
+    });
     const carrinho = TestBed.inject(CarrinhoService);
     carrinho.adicionar(CARDAPIO[0]);
     carrinho.abrir();
@@ -104,5 +114,23 @@ describe('Carrinho: formulário de entrega', () => {
     tela.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     await fixture.whenStable();
     expect(tela.querySelector('.bolha')).toBeNull();
+  });
+
+  it('não deixa mandar pedido com a casa fechada', async () => {
+    loja.set(statusDaLoja(new Date(2026, 11, 15, 23, 45)));
+    const { tela } = await abrirTela();
+    const botao = tela.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    expect(botao.disabled).toBe(true);
+    expect(botao.textContent).toContain('Pedidos liberados amanhã às 17h30');
+    expect(tela.querySelector('.aviso-fechado')?.textContent).toContain('Estamos fechados agora');
+  });
+
+  it('libera o pedido meia hora antes de abrir', async () => {
+    loja.set(statusDaLoja(new Date(2026, 11, 15, 17, 40)));
+    const { tela } = await abrirTela();
+    const botao = tela.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    expect(botao.disabled).toBe(false);
+    expect(botao.textContent).toContain('Revisar pedido');
+    expect(tela.querySelector('.aviso-fechado')?.textContent).toContain('Abrimos às 18h');
   });
 });
