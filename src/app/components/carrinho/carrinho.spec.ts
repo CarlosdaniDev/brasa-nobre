@@ -133,4 +133,27 @@ describe('Carrinho: formulário de entrega', () => {
     expect(botao.textContent).toContain('Revisar pedido');
     expect(tela.querySelector('.aviso-fechado')?.textContent).toContain('Abrimos às 18h');
   });
+
+  it('esvazia o carrinho de uma vez, depois de confirmar', async () => {
+    const carrinho = TestBed.inject(CarrinhoService);
+    carrinho.adicionar(CARDAPIO[1]);
+    const { fixture, tela } = await abrirTela();
+    const botao = (texto: string) =>
+      [...tela.querySelectorAll<HTMLButtonElement>('.esvaziar button')].find((b) =>
+        b.textContent?.includes(texto),
+      )!;
+
+    botao('Esvaziar carrinho').click();
+    await fixture.whenStable();
+    botao('Cancelar').click();
+    await fixture.whenStable();
+    expect(carrinho.itens().length).toBe(2);
+
+    botao('Esvaziar carrinho').click();
+    await fixture.whenStable();
+    botao('Sim, esvaziar').click();
+    await fixture.whenStable();
+    expect(carrinho.itens().length).toBe(0);
+    expect(tela.textContent).toContain('Seu pedido está vazio');
+  });
 });

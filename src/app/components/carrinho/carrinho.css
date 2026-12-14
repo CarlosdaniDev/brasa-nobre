@@ -122,6 +122,36 @@ h2 {
   margin-bottom: 6px;
 }
 
+/* Esvaziar carrinho: link discreto, com confirmação na mesma linha */
+.esvaziar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.esvaziar button {
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--suave);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.esvaziar button:hover {
+  color: var(--texto);
+}
+
+.esvaziar .sim {
+  color: #ef8a6a;
+}
+
 .item {
   display: grid;
   grid-template-columns: 60px 1fr auto;

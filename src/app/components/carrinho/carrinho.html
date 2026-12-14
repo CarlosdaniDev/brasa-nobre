@@ -124,6 +124,16 @@
           }
         </ul>
 
+        <div class="esvaziar">
+          @if (confirmandoEsvaziar()) {
+            <span>Tirar todos os itens?</span>
+            <button type="button" class="sim" (click)="esvaziar()">Sim, esvaziar</button>
+            <button type="button" (click)="confirmandoEsvaziar.set(false)">Cancelar</button>
+          } @else {
+            <button type="button" (click)="confirmandoEsvaziar.set(true)">Esvaziar carrinho</button>
+          }
+        </div>
+
         @if (sugestao(); as sugerido) {
           @let extra = sugerido.produto;
           <div class="sugestao">
